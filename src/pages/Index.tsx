@@ -318,7 +318,6 @@ function BookCall() {
             id="lm-discovery-call"
             src={BOOKING.calendar}
             title="Book a discovery call with Laurence Maligaya"
-            loading="lazy"
             className="block min-h-[760px] w-full border-0"
           />
         </div>
