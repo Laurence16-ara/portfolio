@@ -6,7 +6,7 @@
    ================================================================== */
 
 import { Link, useParams } from "react-router-dom";
-import { PROFILE, PROJECTS, getProject, nextProject, type Project } from "@/data/site";
+import { BOOKING, PROFILE, PROJECTS, getProject, nextProject, type Project } from "@/data/site";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { cn } from "@/lib/utils";
 import {
@@ -282,8 +282,8 @@ function NextAndContact({ p, next }: { p: Project; next: Project }) {
         </InkGrid>
         <div className="flex flex-col items-start gap-5 border-[1.5px] border-lm-ink bg-lm-accent p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
           <span className="stretch-72 text-[clamp(32px,3.6vw,56px)] font-extrabold leading-[0.92]">{p.ctaLine}</span>
-          <Link to="/#contact" className="btn btn-ink min-h-[54px] shrink-0 px-[26px] text-[17px]">
-            Contact me
+          <Link to="/#book" className="btn btn-ink min-h-[54px] shrink-0 px-[26px] text-[17px]">
+            {BOOKING.button}
           </Link>
         </div>
       </div>

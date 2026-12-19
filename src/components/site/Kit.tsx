@@ -7,7 +7,7 @@
 
 import { useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CONTACT, PROFILE, type Shot, type Spec } from "@/data/site";
+import { BOOKING, CONTACT, PROFILE, type Shot, type Spec } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -307,9 +307,13 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
-          <Link to="/#contact" className="btn px-3.5 text-sm md:px-5 md:text-[15px]" onClick={() => setOpen(false)}>
-            <span className="md:hidden">Contact</span>
-            <span className="hidden md:inline">Contact me</span>
+          <Link
+            to="/#book"
+            className="btn whitespace-nowrap px-3.5 text-sm md:px-5 md:text-[15px]"
+            onClick={() => setOpen(false)}
+          >
+            <span className="md:hidden">Book</span>
+            <span className="hidden md:inline">{BOOKING.button}</span>
           </Link>
           <button
             type="button"
@@ -328,7 +332,7 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-menu" className="border-t border-lm-ink bg-lm-paper md:hidden">
           <ul className="wrap flex flex-col py-2">
-            {[...NAV, { label: "Contact", to: "/#contact" }].map((n) => (
+            {[...NAV, { label: BOOKING.button, to: "/#book" }, { label: "Contact", to: "/#contact" }].map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
@@ -408,6 +412,9 @@ export function TitleBlock({ cells, nav = false }: { cells: { label: string; val
             </Link>
             <Link to="/#process" className={linkClass}>
               Process
+            </Link>
+            <Link to="/#book" className={linkClass}>
+              {BOOKING.button}
             </Link>
             <Link to="/#contact" className={linkClass}>
               Contact

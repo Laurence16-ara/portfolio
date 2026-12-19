@@ -5,7 +5,9 @@
    ================================================================== */
 
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
 import {
+  BOOKING,
   CERTIFICATION,
   CONTACT,
   HERO,
@@ -51,8 +53,8 @@ function Hero() {
           </h1>
           <p className="m-0 max-w-[540px] text-[17px] leading-normal text-lm-body md:text-xl">{HERO.intro}</p>
           <div className="flex flex-col items-start gap-3.5 sm:flex-row sm:items-center sm:gap-8">
-            <Link to="/#contact" className="btn btn-lg w-full sm:w-auto">
-              Contact me
+            <Link to="/#book" className="btn btn-lg w-full sm:w-auto">
+              {BOOKING.button}
             </Link>
             <Link to="/#work" className="inline-flex min-h-[32px] items-center text-base font-semibold underline">
               See the work
@@ -479,6 +481,60 @@ function ContactCell({
   );
 }
 
+function BookCall() {
+  // GoHighLevel's script resizes the calendar to its content
+  useEffect(() => {
+    if (document.querySelector(`script[src="${BOOKING.embedScript}"]`)) return;
+    const script = document.createElement("script");
+    script.src = BOOKING.embedScript;
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+
+  return (
+    <section id="book" aria-labelledby="book-title" className="border-t border-lm-ink">
+      <div className="wrap flex flex-col gap-10 py-16 md:gap-12 md:py-24 lg:flex-row lg:items-start lg:gap-16">
+        <div className="flex min-w-0 flex-col gap-6 md:gap-7 lg:sticky lg:top-[120px] lg:flex-[5_1_0%]">
+          <span className="label text-[11.5px] tracking-[0.06em]">Discovery call</span>
+          <h2 id="book-title" className="h-section text-[clamp(44px,4.6vw,72px)]">
+            {BOOKING.heading}
+          </h2>
+          <p className="m-0 max-w-[460px] text-base leading-[1.55] text-lm-body md:text-lg md:leading-7">
+            {BOOKING.intro}
+          </p>
+          <ol className="m-0 flex list-none flex-col gap-2 p-0 font-mono text-[11px] uppercase tracking-[0.03em] md:text-xs">
+            {BOOKING.steps.map((s, i) => (
+              <li key={s}>
+                <span className="text-lm-muted">{String(i + 1).padStart(2, "0")}</span> · {s}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="min-w-0 overflow-hidden border-[1.5px] border-lm-ink bg-white lg:flex-[7_1_0%]">
+          <div className="flex justify-between gap-3 border-b-[1.5px] border-lm-ink px-3.5 py-2 font-mono text-[10.5px] uppercase md:text-[11px]">
+            <span className="min-w-0 truncate">Calendar · Discovery call</span>
+            <a
+              href={BOOKING.calendar}
+              {...external}
+              className="shrink-0 text-lm-muted no-underline hover:text-lm-ink hover:underline"
+            >
+              Open in new tab ↗
+            </a>
+          </div>
+          <iframe
+            id="lm-discovery-call"
+            src={BOOKING.calendar}
+            title="Book a discovery call with Laurence Maligaya"
+            loading="lazy"
+            className="block min-h-[760px] w-full border-0"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="border-t border-lm-ink">
@@ -543,6 +599,7 @@ const Index = () => {
         <Work />
         <Process />
         <Reviews />
+        <BookCall />
         <Contact />
       </main>
       <TitleBlock

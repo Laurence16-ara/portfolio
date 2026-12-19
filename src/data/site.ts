@@ -154,6 +154,21 @@ export const CONTACT = {
   facebookShort: "facebook.com/JL16.Maligaya",
 };
 
+/* ---------- Discovery call (GoHighLevel calendar) ---------- */
+
+export const BOOKING = {
+  /** text on the main buttons (header, hero, project pages) */
+  button: "Book a call",
+  heading: "Book a discovery call.",
+  intro:
+    "Pick a time that suits you. We'll look at how leads reach you today, where they slip, and what I'd build first.",
+  steps: ["Pick a day and time", "Add your details", "Get your confirmation"],
+  /** your GoHighLevel booking widget */
+  calendar: "https://link.funnelgenie.io/widget/bookings/discovery-call-with-laurence-m",
+  /** GoHighLevel script that sizes the calendar to fit */
+  embedScript: "https://link.funnelgenie.io/js/form_embed.js",
+};
+
 /* ---------- Section headings on the homepage ---------- */
 
 export const SECTIONS = {

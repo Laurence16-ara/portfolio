@@ -23,12 +23,26 @@ function ScrollManager() {
       const behavior: ScrollBehavior = samePage ? "smooth" : "instant";
       const go = () => document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
       go();
-      if (!samePage) {
-        // run again once fonts and images have settled the layout
-        const t = window.setTimeout(go, 250);
-        return () => window.clearTimeout(t);
-      }
-      return;
+      // Images above can finish loading and push the section down:
+      // once the scroll has finished, check and line it up again.
+      let done = false;
+      const settle = () => {
+        if (done) return;
+        done = true;
+        const el = document.getElementById(id);
+        const offset = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0;
+        if (el && Math.abs(el.getBoundingClientRect().top - offset) > 4) {
+          el.scrollIntoView({ behavior: "instant", block: "start" });
+        }
+      };
+      const onEnd = () => window.setTimeout(settle, 60);
+      window.addEventListener("scrollend", onEnd, { once: true });
+      const fallback = window.setTimeout(settle, samePage ? 1600 : 400);
+      return () => {
+        done = true;
+        window.removeEventListener("scrollend", onEnd);
+        window.clearTimeout(fallback);
+      };
     }
 
     if (!samePage) window.scrollTo({ top: 0, behavior: "instant" });
@@ -44,7 +58,7 @@ const App = () => (
       <Route path="/" element={<Index />} />
       <Route path="/work/:slug" element={<ProjectPage />} />
       {/* old pages from the previous site now land on the contact section */}
-      <Route path="/discovery-call" element={<Navigate to="/#contact" replace />} />
+      <Route path="/discovery-call" element={<Navigate to="/#book" replace />} />
       <Route path="/thank-you" element={<Navigate to="/#contact" replace />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
