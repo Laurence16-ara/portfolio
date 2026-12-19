@@ -28,4 +28,4 @@ dist-ssr
 *.sw?
 
 # GitHub Pages build output
-site
+/site
