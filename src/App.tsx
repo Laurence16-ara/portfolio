@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType 
 import Index from "./pages/Index";
 import ProjectPage from "./pages/Project";
 import NotFound from "./pages/NotFound";
+import { CHAT } from "./data/site";
 
 /* Scrolls to the top on a new page, or to #section when the link has one
    (e.g. "/#contact" from a project page). Back/forward keeps your place. */
@@ -51,9 +52,26 @@ function ScrollManager() {
   return null;
 }
 
+/* GoHighLevel chat widget. Added in the browser only, and skipped when the
+   prerender script (an automated browser) builds the static pages. */
+function ChatWidget() {
+  useEffect(() => {
+    if (navigator.webdriver) return;
+    if (document.querySelector(`script[data-widget-id="${CHAT.widgetId}"]`)) return;
+    const script = document.createElement("script");
+    script.src = CHAT.loader;
+    script.async = true;
+    script.setAttribute("data-resources-url", CHAT.resources);
+    script.setAttribute("data-widget-id", CHAT.widgetId);
+    document.body.appendChild(script);
+  }, []);
+  return null;
+}
+
 const App = () => (
   <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
     <ScrollManager />
+    <ChatWidget />
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/work/:slug" element={<ProjectPage />} />

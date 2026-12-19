@@ -169,6 +169,15 @@ export const BOOKING = {
   embedScript: "https://link.funnelgenie.io/js/form_embed.js",
 };
 
+/* ---------- Chat widget (GoHighLevel Conversation AI) ---------- */
+
+export const CHAT = {
+  /** GoHighLevel chat widget, answered by the "Laurence's Assistant" AI agent */
+  loader: "https://widgets.leadconnectorhq.com/loader.js",
+  resources: "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
+  widgetId: "6b26382b890dfd104a24fd20",
+};
+
 /* ---------- Section headings on the homepage ---------- */
 
 export const SECTIONS = {
