@@ -132,6 +132,32 @@
     box-shadow: 3px 3px 0 #ffffff;
   }
 
+  /* Rounded pill buttons (homepage) */
+  .pill {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold no-underline;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .pill:hover {
+    transform: translateY(-1px);
+  }
+  .pill-ink {
+    @apply bg-lm-ink text-lm-paper;
+  }
+  .pill-accent {
+    @apply bg-lm-accent text-lm-ink;
+  }
+  .pill-outline {
+    @apply border border-lm-ink font-semibold;
+  }
+
+  /* Stat card shaped like a pipeline stage (arrow on the right) */
+  .stage-arrow {
+    clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+    padding-right: 2rem;
+  }
+
   /* Orange tag, e.g. "Paid client project" */
   .badge {
     @apply inline-block border border-lm-ink bg-lm-accent px-2 py-0.5 text-[13px] font-bold leading-normal;

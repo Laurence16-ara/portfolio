@@ -280,40 +280,39 @@ export function TimelineGrid({
 /* ---------- Header for the homepage and 404 ---------- */
 const NAV = [
   { label: "Work", to: "/#work" },
-  { label: "Process", to: "/#process" },
+  { label: "History", to: "/#history" },
+  { label: "Reviews", to: "/#reviews" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-lm-ink bg-lm-paper">
+    <header className="sticky top-0 z-40 border-b border-[#DAD8CF] bg-lm-paper">
       <nav
         aria-label="Main"
-        className="wrap flex min-h-[64px] items-center justify-between gap-4 py-2.5 md:min-h-[80px]"
+        className="wrap flex min-h-[64px] items-center justify-between gap-4 py-2.5 md:min-h-[72px]"
       >
         <Link to="/" className="flex min-w-0 items-center gap-2.5 no-underline md:gap-3.5" onClick={() => setOpen(false)}>
           <LogoMark className="h-7 w-10 shrink-0 md:h-8 md:w-[46px]" />
-          <span className="stretch-75 truncate text-xl font-extrabold tracking-[-0.01em] md:text-[23px]">
+          <span className="stretch-75 truncate text-[17px] font-extrabold tracking-[-0.01em] sm:text-xl md:text-[23px]">
             {PROFILE.name}
           </span>
-          <span className="hidden h-5 w-px shrink-0 bg-lm-ink lg:block" aria-hidden="true" />
-          <span className="hidden shrink-0 font-mono text-[11.5px] uppercase tracking-[0.08em] lg:block">
-            {PROFILE.role}
-          </span>
         </Link>
-        <div className="flex items-center gap-1 md:gap-8">
+        <div className="flex items-center gap-1 md:gap-7">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="hidden text-[15px] font-medium no-underline hover:underline md:inline">
+            <Link key={n.to} to={n.to} className="hidden font-mono text-[13px] no-underline hover:underline md:inline">
               {n.label}
             </Link>
           ))}
           <Link
             to="/#book"
-            className="btn whitespace-nowrap px-3.5 text-sm md:px-5 md:text-[15px]"
+            className="pill pill-accent whitespace-nowrap px-4 text-sm md:px-5 md:text-[15px]"
             onClick={() => setOpen(false)}
           >
             <span className="md:hidden">Book</span>
-            <span className="hidden md:inline">{BOOKING.button}</span>
+            <span className="hidden md:inline">
+              {BOOKING.button} <span aria-hidden="true">↗</span>
+            </span>
           </Link>
           <button
             type="button"
@@ -332,7 +331,7 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-menu" className="border-t border-lm-ink bg-lm-paper md:hidden">
           <ul className="wrap flex flex-col py-2">
-            {[...NAV, { label: BOOKING.button, to: "/#book" }, { label: "Contact", to: "/#contact" }].map((n) => (
+            {[...NAV, { label: BOOKING.button, to: "/#book" }].map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
@@ -410,14 +409,14 @@ export function TitleBlock({ cells, nav = false }: { cells: { label: string; val
             <Link to="/#work" className={linkClass}>
               Work
             </Link>
-            <Link to="/#process" className={linkClass}>
-              Process
+            <Link to="/#history" className={linkClass}>
+              History
             </Link>
             <Link to="/#book" className={linkClass}>
               {BOOKING.button}
             </Link>
-            <Link to="/#contact" className={linkClass}>
-              Contact
+            <Link to="/#reviews" className={linkClass}>
+              Reviews
             </Link>
             {[
               { label: "Upwork", href: CONTACT.upwork },

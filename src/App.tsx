@@ -59,7 +59,7 @@ const App = () => (
       <Route path="/work/:slug" element={<ProjectPage />} />
       {/* old pages from the previous site now land on the contact section */}
       <Route path="/discovery-call" element={<Navigate to="/#book" replace />} />
-      <Route path="/thank-you" element={<Navigate to="/#contact" replace />} />
+      <Route path="/thank-you" element={<Navigate to="/#book" replace />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>

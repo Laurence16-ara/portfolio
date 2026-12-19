@@ -223,6 +223,81 @@ export const REVIEWS = {
   ],
 };
 
+/* ---------- Homepage (LM Pipeline design) ---------- */
+
+export const HOME = {
+  badge: "GHL specialist · open for builds",
+  headlineLead: "I turn leads into",
+  headlineAccent: "booked jobs",
+  intro:
+    "GoHighLevel funnels, pipelines and follow-up for home service businesses and the agencies behind them. Built in your account. Tested before a real lead touches it.",
+  /** the strip under the hero, styled like pipeline stages. `won` = the orange last stage */
+  stages: [
+    { label: "Stage 1 · Hours", value: "7,000+" },
+    { label: "Stage 2 · Job success", value: "100%" },
+    { label: "Stage 3 · Reply time", value: "< 4 hrs" },
+    { label: "Won · GHL reviews", value: "5.0 × 3", won: true },
+  ],
+};
+
+/** "My pipeline, in public." Each card is a project slug from PROJECTS, or a project without a page yet. */
+export const PIPELINE: {
+  stage: string;
+  highlight?: boolean;
+  cards: { slug?: string; name: string; text: string; tag: string }[];
+}[] = [
+  {
+    stage: "In build",
+    cards: [
+      {
+        name: "CH Construction",
+        text: "New GHL website for a design-build contractor. Coming-soon page is live.",
+        tag: "Website · Nov 2026",
+      },
+    ],
+  },
+  {
+    stage: "Repaired",
+    cards: [
+      {
+        slug: "bemunchie",
+        name: "Bemunchie",
+        text: "Broken buttons and mobile layouts fixed across three pages.",
+        tag: "Funnel repair",
+      },
+    ],
+  },
+  {
+    stage: "Live",
+    highlight: true,
+    cards: [
+      {
+        slug: "the-french-perspective",
+        name: "The French Perspective",
+        text: "Audit, repair and an A/B-tested VSL page. Repeat client.",
+        tag: "3 projects · ★ 5.0",
+      },
+      {
+        slug: "desert-flour-desserts",
+        name: "Desert Flour Desserts",
+        text: "Bakery website with a custom order form, built in GHL.",
+        tag: "Website · ★ 5.0",
+      },
+    ],
+  },
+];
+
+/** "Read it like a workflow." Oldest first. */
+export const HISTORY = [
+  { date: "Sep 2026", title: "Funnel QA audit", client: "The French Perspective" },
+  { date: "Oct 2026", title: "Funnel repair & cleanup", client: "The French Perspective" },
+  { date: "Oct 2026", title: "Website + order form", client: "Desert Flour Desserts" },
+  { date: "Nov 2026", title: "Website build", client: "CH Construction" },
+  { date: "Dec 2026", title: "Course funnel", client: "The French Perspective" },
+];
+
+export const STACK = ["Funnels", "Workflows", "Pipelines", "Calendars", "Meta Pixel & CAPI", "Zapier", "Apollo"];
+
 /* ---------- Projects ----------
    Order here = order on the site.
    kind: "client" for paid work, "demo" for demo builds.

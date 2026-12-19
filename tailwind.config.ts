@@ -16,13 +16,13 @@ export default {
       /* Site fonts (loaded in index.html) */
       fontFamily: {
         sans: ["Archivo", "Helvetica Neue", "Arial", "sans-serif"],
-        mono: ['"IBM Plex Mono"', "ui-monospace", "Menlo", "monospace"],
+        mono: ['"Geist Mono"', "ui-monospace", "Menlo", "monospace"],
       },
       colors: {
         /* Site palette. Change the orange in src/index.css (--lm-accent). */
         lm: {
           ink: "#141414",
-          paper: "#EDEDE8",
+          paper: "#F4F3EE",
           rule: "#CACAC2",
           muted: "#57574F",
           body: "#2C2C28",

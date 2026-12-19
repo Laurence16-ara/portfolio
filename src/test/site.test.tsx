@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import App from "@/App";
-import { HERO, PROJECTS } from "@/data/site";
+import { HOME, PROJECTS } from "@/data/site";
 
 beforeAll(() => {
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
@@ -33,7 +33,7 @@ describe("site data (src/data/site.ts)", () => {
 describe("pages", () => {
   it("renders the homepage with every project in it", () => {
     visit("/");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HERO.headline);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HOME.headlineLead);
     PROJECTS.forEach((p) => {
       expect(document.querySelector(`a[href="/work/${p.slug}"]`), p.slug).not.toBeNull();
     });
@@ -50,9 +50,9 @@ describe("pages", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("404");
   });
 
-  it("sends the old booking pages to the contact section", () => {
+  it("sends the old booking pages to the booking section", () => {
     visit("/discovery-call");
     expect(window.location.pathname).toBe("/");
-    expect(window.location.hash).toBe("#contact");
+    expect(window.location.hash).toBe("#book");
   });
 });
