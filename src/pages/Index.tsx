@@ -5,7 +5,7 @@
    All text comes from src/data/site.ts.
    ================================================================== */
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BOOKING,
@@ -293,6 +293,23 @@ function BookCall() {
     document.body.appendChild(script);
   }, []);
 
+  // The calendar reports its real height ("highlevel.setHeight"), so the
+  // frame grows to fit it and never scrolls inside itself (mainly on phones)
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const [frameHeight, setFrameHeight] = useState(760);
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      const frame = frameRef.current;
+      if (!frame || e.source !== frame.contentWindow) return;
+      const data: unknown = e.data;
+      if (!Array.isArray(data) || data[0] !== "highlevel.setHeight") return;
+      const height = Number((data[1] as { height?: unknown } | undefined)?.height);
+      if (Number.isFinite(height) && height > 200) setFrameHeight(Math.ceil(height));
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
   return (
     <section id="book" aria-labelledby="book-title" className="wrap py-16 md:py-[88px]">
       <div className="grid gap-8 rounded-[24px] bg-lm-accent p-5 sm:p-8 md:rounded-[32px] md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-10">
@@ -315,10 +332,13 @@ function BookCall() {
         </div>
         <div className="min-w-0 overflow-hidden rounded-[20px] bg-white">
           <iframe
+            ref={frameRef}
             id="lm-discovery-call"
             src={BOOKING.calendar}
             title="Book a discovery call with Laurence Maligaya"
-            className="block min-h-[760px] w-full border-0"
+            scrolling="no"
+            style={{ height: frameHeight }}
+            className="block w-full overflow-hidden border-0"
           />
         </div>
       </div>
