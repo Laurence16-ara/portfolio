@@ -172,10 +172,23 @@ export const BOOKING = {
 /* ---------- Chat widget (GoHighLevel Conversation AI) ---------- */
 
 export const CHAT = {
-  /** GoHighLevel chat widget, answered by the "Laurence's Assistant" AI agent */
+  /** GoHighLevel chat widget, answered by the "Laurence Maligaya" AI agent */
   loader: "https://widgets.leadconnectorhq.com/loader.js",
   resources: "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
   widgetId: "6b26382b890dfd104a24fd20",
+};
+
+/* ---------- Voice AI demo (GoHighLevel Voice AI chat widget, inline) ---------- */
+
+export const VOICE = {
+  /** Inline Voice AI widget, answered by the "Laurence Maligaya Voice" agent */
+  widgetId: "6b276cd69d463bb170932e51",
+  eyebrow: "Live demo · Voice AI",
+  title: "Don't read about it. Talk to it.",
+  intro:
+    "This is my GoHighLevel Voice AI agent, trained on how I work. Tap the mic and ask about funnels, follow-up or pricing. It can book, move or cancel a discovery call on my real calendar.",
+  offer: "I can set up the same voice agent for your business, inside your own GHL account.",
+  note: "Uses your browser's microphone. Calls through this widget aren't recorded.",
 };
 
 /* ---------- Section headings on the homepage ---------- */

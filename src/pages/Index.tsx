@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BOOKING,
+  CHAT,
   CONTACT,
   HISTORY,
   HOME,
@@ -17,6 +18,7 @@ import {
   REVIEWS,
   SEO,
   STACK,
+  VOICE,
   demoProjects,
   getProject,
 } from "@/data/site";
@@ -102,6 +104,42 @@ function Stages() {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/* ---------- Live demo: talk to my Voice AI agent ---------- */
+function VoiceDemo() {
+  const slotRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const slot = slotRef.current;
+    // Skip during prerendering (headless browser) and if it's already loaded
+    if (!slot || navigator.webdriver || slot.querySelector("script")) return;
+    // GHL's loader renders the widget right where its script tag sits
+    const script = document.createElement("script");
+    script.src = CHAT.loader;
+    script.async = true;
+    script.setAttribute("data-resources-url", CHAT.resources);
+    script.setAttribute("data-widget-id", VOICE.widgetId);
+    slot.appendChild(script);
+  }, []);
+
+  return (
+    <section id="voice" aria-labelledby="voice-title" className="wrap pb-16 md:pb-20">
+      <div className="grid overflow-hidden rounded-[28px] border border-[#DAD8CF] bg-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="flex flex-col justify-center gap-5 p-7 md:p-10">
+          <Eyebrow className="text-[#E84A10]">{VOICE.eyebrow}</Eyebrow>
+          <h2 id="voice-title" className="stretch-80 m-0 text-[clamp(34px,4.6vw,52px)] font-extrabold leading-[0.95] tracking-[-0.01em]">
+            {VOICE.title}
+          </h2>
+          <p className="m-0 max-w-[520px] text-[17px] leading-[1.6] text-lm-body">{VOICE.intro}</p>
+          <p className="m-0 max-w-[520px] text-[17px] font-semibold leading-[1.5]">{VOICE.offer}</p>
+          <p className="m-0 font-mono text-[11.5px] uppercase text-lm-muted">{VOICE.note}</p>
+        </div>
+        <div className="flex min-h-[420px] items-center justify-center border-t border-[#DAD8CF] bg-[#FBFAF6] p-4 lg:border-l lg:border-t-0">
+          <div ref={slotRef} className="flex w-full max-w-[380px] justify-center" />
+        </div>
+      </div>
     </section>
   );
 }
@@ -378,6 +416,7 @@ const Index = () => {
       <main>
         <Hero />
         <Stages />
+        <VoiceDemo />
         <Work />
         <History />
         <Reviews />
