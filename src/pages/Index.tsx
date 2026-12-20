@@ -136,8 +136,9 @@ function VoiceDemo() {
           <p className="m-0 max-w-[520px] text-[17px] font-semibold leading-[1.5]">{VOICE.offer}</p>
           <p className="m-0 font-mono text-[11.5px] uppercase text-lm-muted">{VOICE.note}</p>
         </div>
-        <div className="flex min-h-[420px] items-center justify-center border-t border-[#DAD8CF] bg-[#FBFAF6] p-4 lg:border-l lg:border-t-0">
-          <div ref={slotRef} className="flex w-full max-w-[380px] justify-center" />
+        <div className="flex min-h-[380px] items-center justify-center overflow-hidden border-t border-[#DAD8CF] bg-[#FBFAF6] px-2 py-4 sm:min-h-[420px] sm:p-4 lg:border-l lg:border-t-0">
+          {/* The GHL widget is ~370px wide, so shrink it a little on narrow phones */}
+          <div ref={slotRef} className="flex w-[370px] shrink-0 justify-center max-[430px]:scale-[0.84] max-[360px]:scale-[0.76]" />
         </div>
       </div>
     </section>
