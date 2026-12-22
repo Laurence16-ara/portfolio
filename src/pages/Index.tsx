@@ -209,26 +209,37 @@ function Work() {
           ))}
         </div>
 
-        {demoProjects
-          .filter((d) => d.spotlight)
-          .map((d) => (
-            <Link
-              key={d.slug}
-              to={`/work/${d.slug}`}
-              aria-label={`View demo build: ${d.title}`}
-              className="group grid overflow-hidden rounded-[18px] bg-lm-paper text-lm-ink no-underline transition-transform hover:-translate-y-0.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
-            >
-              {d.thumbnail && (
-                <Img src={d.thumbnail} alt={`${d.title} dashboard`} className="block aspect-[16/9] w-full self-center object-cover object-left-top md:h-full" />
-              )}
-              <div className="flex flex-col items-start justify-center gap-3 p-5 md:p-8">
-                <span className="rounded-full bg-lm-accent px-3 py-1.5 font-mono text-[11px] uppercase">{d.spotlight}</span>
-                <b className="stretch-80 text-balance text-[clamp(26px,3vw,36px)] font-extrabold leading-[1]">{d.title}</b>
-                <span className="text-base leading-[1.55] text-lm-body">{d.summary}</span>
-                <span className="font-mono text-[12px] uppercase group-hover:underline">See the dashboard →</span>
-              </div>
-            </Link>
-          ))}
+        <div className="grid gap-4 md:grid-cols-2">
+          {demoProjects
+            .filter((d) => d.spotlight)
+            .map((d) => (
+              <Link
+                key={d.slug}
+                to={`/work/${d.slug}`}
+                aria-label={`View demo build: ${d.title}`}
+                className={cn(
+                  "group overflow-hidden rounded-[18px] bg-lm-paper text-lm-ink no-underline transition-transform hover:-translate-y-0.5",
+                  d.spotlightHalf ? "flex flex-col" : "grid md:col-span-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]",
+                )}
+              >
+                {d.thumbnail && (
+                  <Img
+                    src={d.thumbnail}
+                    alt={d.spotlightHalf ? `${d.title}, sales page` : `${d.title} dashboard`}
+                    className={cn("block w-full object-cover object-left-top", d.spotlightHalf ? "aspect-[9/4]" : "aspect-[16/9] self-center md:h-full")}
+                  />
+                )}
+                <div className={cn("flex flex-col items-start gap-3 p-5 md:p-8", d.spotlightHalf ? "flex-1" : "justify-center")}>
+                  <span className="rounded-full bg-lm-accent px-3 py-1.5 font-mono text-[11px] uppercase">{d.spotlight}</span>
+                  <b className="stretch-80 text-balance text-[clamp(26px,3vw,36px)] font-extrabold leading-[1]">{d.title}</b>
+                  <span className="text-base leading-[1.55] text-lm-body">{d.summary}</span>
+                  <span className={cn("font-mono text-[12px] uppercase group-hover:underline", d.spotlightHalf && "mt-auto pt-1")}>
+                    {d.spotlightCta ?? "See the dashboard"} →
+                  </span>
+                </div>
+              </Link>
+            ))}
+        </div>
 
         {demoProjects.length > 0 && (
           <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] uppercase text-[#B9B8B0]">

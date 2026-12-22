@@ -59,6 +59,10 @@ export interface Project {
   featured?: boolean;
   /** demo builds only: shows a picture card under the board on the homepage. The text is the small line above the name. */
   spotlight?: string;
+  /** spotlight card at half width, picture on top, so two sit side by side */
+  spotlightHalf?: boolean;
+  /** link text on the spotlight card (defaults to "See the dashboard") */
+  spotlightCta?: string;
   /** big title on the project page */
   name: string;
   /** headline of the large case on the homepage */
@@ -809,6 +813,145 @@ export const PROJECTS: Project[] = [
       ],
     },
     ctaLine: "Want to see your pipeline on one screen?",
+  },
+  {
+    slug: "kettle-creek",
+    code: "D-06",
+    kind: "demo",
+    spotlight: "Demo build · AC and heating",
+    spotlightHalf: true,
+    spotlightCta: "See the funnel",
+    name: "Kettle Creek",
+    title: "Kettle Creek: missed call to booked visit",
+    category: "Demo build · AC and heating funnel",
+    system: "AC and heating funnel",
+    inside: "4 pages · booking calendar · 5 workflows",
+    badge: "Demo build",
+    summary:
+      "A GoHighLevel funnel for an AC and heating company. A homeowner says what's wrong, picks a two-hour window, and the reminders are ready to go. Demo build for a made-up company.",
+    thumbnail: "/images/demo-kettle-creek.webp",
+    images: [
+      { src: "/images/demo-kettle-creek.webp", caption: "Sales page. The headline changes with the button: too hot, too cold, or a tune-up", frame: "Kettle Creek · Sales page", tag: "Demo build" },
+      { src: "/images/demo-kettle-creek-texts.webp", caption: "How the missed-call text works, shown on the page", frame: "Missed call", tag: "Demo build" },
+      { src: "/images/demo-kettle-creek-booking.webp", caption: "Booking page with a GHL calendar", frame: "Book a visit", tag: "Demo build" },
+      { src: "/images/demo-kettle-creek-plan.webp", caption: "The monthly care plan offer", frame: "Care plan", tag: "Demo build" },
+    ],
+    primaryLink: { label: "Open the demo", href: "https://link.funnelgenie.io/preview/MqoH1fRLQQkjm1MQ5D4h", note: "Made-up company, real funnel" },
+    specs: [
+      { label: "Type", value: "Demo build" },
+      { label: "Industry", value: "AC and heating" },
+      { label: "Pages", value: "Sales · booking · thank you · care plan" },
+      { label: "Workflows", value: "5, built and switched off" },
+      { label: "Follow-up", value: "Email + text" },
+      { label: "Built with", value: "GHL funnel · calendar · form · workflows" },
+    ],
+    problem:
+      "On the hottest day of the year, every line is busy. The homeowner hangs up and calls the next company on the list.",
+    solution:
+      "A page where they can book on their own, a text back when a call is missed, reminders before the visit, and a care plan that brings them back twice a year.",
+    workflows: [
+      {
+        title: "Visit booked",
+        intro: "Confirms the visit, then reminds the homeowner twice so the tech isn't knocking on an empty house.",
+        steps: [
+          { kind: "trigger", label: "Visit booked", detail: "On the home visit calendar" },
+          { kind: "action", label: "Email: you're on the schedule", detail: "The time, the $89 visit fee and a link to move it" },
+          { kind: "wait", label: "Wait until 1 day before" },
+          { kind: "action", label: "Text: your tech is coming tomorrow" },
+          { kind: "wait", label: "Wait until 2 hours before" },
+          { kind: "action", label: "Text: visit window coming up" },
+          { kind: "end", label: "End" },
+        ],
+      },
+      {
+        title: "Missed call",
+        intro: "The caller gets a text instead of voicemail, so the conversation keeps going.",
+        steps: [
+          { kind: "trigger", label: "Incoming call missed", detail: "Busy or no answer" },
+          { kind: "action", label: "Text: sorry we missed your call", detail: "Asks if it's the AC or the heat" },
+          { kind: "end", label: "End" },
+        ],
+      },
+      {
+        title: "After the visit",
+        intro: "One check-in the next day. Two more workflows cover missed visits and care plan signups, each with its own email.",
+        steps: [
+          { kind: "trigger", label: "Visit marked as showed" },
+          { kind: "wait", label: "Wait 1 day" },
+          { kind: "action", label: "Text: is the house comfortable again?" },
+          { kind: "end", label: "End" },
+        ],
+      },
+    ],
+    ctaLine: "Losing jobs to missed calls?",
+  },
+  {
+    slug: "odette-skin-studio",
+    code: "D-07",
+    kind: "demo",
+    spotlight: "Demo build · med spa",
+    spotlightHalf: true,
+    spotlightCta: "See the funnel",
+    name: "Odette",
+    title: "Odette: first look to free consult",
+    category: "Demo build · Med spa funnel",
+    system: "Med spa funnel",
+    inside: "4 pages · booking calendar · 3 workflows",
+    badge: "Demo build",
+    summary:
+      "A GoHighLevel funnel for a med spa. Visitors tap the part of the face they care about, see the treatment and price, then book a free consult. Demo build for a made-up studio.",
+    thumbnail: "/images/demo-odette.webp",
+    images: [
+      { src: "/images/demo-odette.webp", caption: "Sales page", frame: "Odette · Sales page", tag: "Demo build" },
+      { src: "/images/demo-odette-face.webp", caption: "Tap a spot on the face to see the treatment, visit length and starting price", frame: "Where do you want to start?", tag: "Demo build" },
+      { src: "/images/demo-odette-booking.webp", caption: "Booking page with a GHL calendar", frame: "Book a consult", tag: "Demo build" },
+      { src: "/images/demo-odette-membership.webp", caption: "The monthly membership page", frame: "Membership", tag: "Demo build" },
+    ],
+    primaryLink: { label: "Open the demo", href: "https://link.funnelgenie.io/preview/8UvjuD0pZnkWaGKFoTyk", note: "Made-up studio, real funnel" },
+    specs: [
+      { label: "Type", value: "Demo build" },
+      { label: "Industry", value: "Med spa" },
+      { label: "Pages", value: "Sales · booking · thank you · membership" },
+      { label: "Workflows", value: "3, built and switched off" },
+      { label: "Follow-up", value: "Email" },
+      { label: "Built with", value: "GHL funnel · calendar · form · workflows" },
+    ],
+    problem:
+      "Someone new to injectables has questions, but most med spa pages open with a long treatment menu and leave them to guess.",
+    solution:
+      "A page that starts with their face and shows a price up front, a free consult they can book in a minute, and a membership for the people who come back.",
+    workflows: [
+      {
+        title: "Consult booked",
+        intro: "Tells the client how to get ready, then reminds them the day before.",
+        steps: [
+          { kind: "trigger", label: "Consult booked", detail: "On the skin consult calendar" },
+          { kind: "action", label: "Email: see you soon", detail: "The time, what to bring and a link to move it" },
+          { kind: "wait", label: "Wait until 1 day before" },
+          { kind: "action", label: "Email: your consult is tomorrow" },
+          { kind: "end", label: "End" },
+        ],
+      },
+      {
+        title: "Missed consult",
+        intro: "A no-show gets a friendly way back in.",
+        steps: [
+          { kind: "trigger", label: "Consult marked as no-show" },
+          { kind: "action", label: "Email: want to pick another time?" },
+          { kind: "end", label: "End" },
+        ],
+      },
+      {
+        title: "Membership signup",
+        intro: "Explains the plan and points the new member to their first booking.",
+        steps: [
+          { kind: "trigger", label: "Membership form submitted" },
+          { kind: "action", label: "Email: your Odette membership" },
+          { kind: "end", label: "End" },
+        ],
+      },
+    ],
+    ctaLine: "Want more consults on the calendar?",
   },
 ];
 
