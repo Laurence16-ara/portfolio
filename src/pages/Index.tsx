@@ -1,16 +1,17 @@
 /* ==================================================================
    HOMEPAGE — "LM Pipeline" design
-   Hero → pipeline-stage stats → work board → workflow history
+   Hero → pipeline-stage stats → work board → demos → workflow history
    → inbox reviews → book a call → footer.
    All text comes from src/data/site.ts.
    ================================================================== */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   BOOKING,
   CHAT,
   CONTACT,
+  DEMOS,
   HISTORY,
   HOME,
   PIPELINE,
@@ -208,60 +209,148 @@ function Work() {
             </div>
           ))}
         </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {demoProjects
-            .filter((d) => d.spotlight)
-            .map((d) => (
-              <Link
-                key={d.slug}
-                to={`/work/${d.slug}`}
-                aria-label={`View demo build: ${d.title}`}
-                className={cn(
-                  "group overflow-hidden rounded-[18px] bg-lm-paper text-lm-ink no-underline transition-transform hover:-translate-y-0.5",
-                  d.spotlightHalf ? "flex flex-col" : "grid md:col-span-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]",
-                )}
-              >
-                {d.thumbnail && (
-                  <Img
-                    src={d.thumbnail}
-                    alt={d.spotlightHalf ? `${d.title}, sales page` : `${d.title} dashboard`}
-                    className={cn("block w-full object-cover object-left-top", d.spotlightHalf ? "aspect-[9/4]" : "aspect-[16/9] self-center md:h-full")}
-                  />
-                )}
-                <div className={cn("flex flex-col items-start gap-3 p-5 md:p-8", d.spotlightHalf ? "flex-1" : "justify-center")}>
-                  <span className="rounded-full bg-lm-accent px-3 py-1.5 font-mono text-[11px] uppercase">{d.spotlight}</span>
-                  <b className="stretch-80 text-balance text-[clamp(26px,3vw,36px)] font-extrabold leading-[1]">{d.title}</b>
-                  <span className="text-base leading-[1.55] text-lm-body">{d.summary}</span>
-                  <span className={cn("font-mono text-[12px] uppercase group-hover:underline", d.spotlightHalf && "mt-auto pt-1")}>
-                    {d.spotlightCta ?? "See the dashboard"} →
-                  </span>
-                </div>
-              </Link>
-            ))}
-        </div>
-
-        {demoProjects.length > 0 && (
-          <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] uppercase text-[#B9B8B0]">
-            <span className="text-lm-paper">Demo builds:</span>
-            {demoProjects.map((d) => (
-              <Link key={d.slug} to={`/work/${d.slug}`} className="text-[#B9B8B0] underline hover:text-lm-accent">
-                {d.name}
-              </Link>
-            ))}
-          </p>
-        )}
       </div>
     </section>
   );
 }
 
-/* ---------- 02 History: read it like a workflow ---------- */
+/* ---------- 02 Demos: pick the business closest to yours ---------- */
+function Demos() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const more = demoProjects.filter((d) => !DEMOS.items.some((i) => i.slug === d.slug));
+
+  // Arrow keys, Home and End move between the business buttons
+  const onKeyDown = (e: KeyboardEvent) => {
+    const last = DEMOS.items.length - 1;
+    const target = {
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowLeft: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (target === undefined) return;
+    e.preventDefault();
+    setActive(target);
+    tabs.current[target]?.focus();
+  };
+
+  return (
+    <section id="demos" aria-labelledby="demos-title" className="wrap flex flex-col gap-6 pt-16 md:gap-8 md:pt-[88px]">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2.5">
+          <Eyebrow className="text-[#C2400C]">02 / Demos</Eyebrow>
+          <h2 id="demos-title" className="stretch-75 m-0 text-[clamp(40px,5vw,58px)] font-extrabold leading-[0.95]">
+            {DEMOS.title}
+          </h2>
+        </div>
+        <p className="m-0 max-w-[400px] text-base leading-[1.55] text-lm-body">{DEMOS.intro}</p>
+      </div>
+
+      <div role="tablist" aria-label="Type of business" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        {DEMOS.items.map((d, i) => (
+          <button
+            key={d.slug}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`demo-tab-${d.slug}`}
+            aria-selected={i === active}
+            aria-controls={`demo-panel-${d.slug}`}
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => setActive(i)}
+            className={cn(
+              "flex flex-col gap-1 rounded-2xl px-3.5 py-3.5 text-left transition-colors md:px-5 md:py-[18px]",
+              i === active ? "bg-lm-accent" : "bg-white hover:bg-[#FBE3D8]",
+            )}
+          >
+            <b className="stretch-75 text-xl font-extrabold leading-[1.05] md:text-[26px]">{d.business}</b>
+            <span className="text-[13px] leading-[1.35] md:text-[15px]">{d.pain}</span>
+          </button>
+        ))}
+      </div>
+
+      {DEMOS.items.map((d, i) => {
+        const p = getProject(d.slug);
+        if (!p) return null;
+        return (
+          <div
+            key={d.slug}
+            role="tabpanel"
+            id={`demo-panel-${d.slug}`}
+            aria-labelledby={`demo-tab-${d.slug}`}
+            hidden={i !== active}
+            className={cn(
+              "items-center gap-6 rounded-[22px] bg-lm-ink p-3.5 pb-6 text-lm-paper md:rounded-[28px] md:p-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-9",
+              i === active && "grid",
+            )}
+          >
+            <div className="overflow-hidden rounded-2xl bg-lm-paper text-lm-ink">
+              <div className="px-4 py-2.5 font-mono text-[11px] uppercase">{d.frame}</div>
+              <Img
+                src={d.image}
+                alt={`${p.name} demo build`}
+                className="block aspect-[2/1] w-full object-cover"
+                style={{ objectPosition: d.imagePosition ?? "0% 0%" }}
+              />
+            </div>
+            <div className="flex flex-col gap-[18px] px-1.5 lg:py-3 lg:pl-0 lg:pr-6">
+              <span className="self-start rounded-full bg-lm-accent px-3 py-1.5 font-mono text-[11px] uppercase text-lm-ink">
+                {p.badge}
+              </span>
+              <h3 className="stretch-75 m-0 text-4xl font-extrabold leading-[0.98] md:text-[46px]">{p.name}</h3>
+              <p className="m-0 text-[17px] leading-[1.5] text-[#D6D5CD]">{d.line}</p>
+              <ol className="m-0 flex list-none flex-col p-0">
+                {d.steps.map((s) => (
+                  <li key={s} className="flex gap-3.5 border-t border-[#3A3A36] py-[11px] text-base">
+                    <span className="text-lm-accent" aria-hidden="true">
+                      ↗
+                    </span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+              <div className="flex flex-wrap gap-2.5">
+                {p.primaryLink && (
+                  <a href={p.primaryLink.href} {...external} className="pill pill-accent px-5" aria-label={`Open the ${p.name} demo`}>
+                    Open the demo
+                  </a>
+                )}
+                <Link
+                  to={`/work/${p.slug}`}
+                  className="pill border border-lm-paper px-5 font-semibold text-lm-paper"
+                  aria-label={`How ${p.name} is built`}
+                >
+                  How it's built
+                </Link>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+
+      {more.length > 0 && (
+        <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] uppercase text-lm-body">
+          <span className="text-lm-ink">More demo builds:</span>
+          {more.map((d) => (
+            <Link key={d.slug} to={`/work/${d.slug}`} className="inline-flex min-h-[32px] items-center underline hover:text-[#C2400C]">
+              {d.name}
+            </Link>
+          ))}
+        </p>
+      )}
+    </section>
+  );
+}
+
+/* ---------- 03 History: read it like a workflow ---------- */
 function History() {
   return (
     <section id="history" className="wrap grid gap-10 py-16 md:py-[88px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-14">
       <div className="flex min-w-0 flex-col gap-3.5">
-        <Eyebrow className="text-[#C2400C]">02 / History</Eyebrow>
+        <Eyebrow className="text-[#C2400C]">03 / History</Eyebrow>
         <h2 className="stretch-75 m-0 text-[clamp(40px,4.4vw,52px)] font-extrabold leading-[0.95]">Read it like a workflow.</h2>
         <p className="m-0 text-base leading-[1.6] text-lm-body">
           Each step is a real GHL project. The trigger: a client with leads slipping through.
@@ -313,13 +402,13 @@ function History() {
   );
 }
 
-/* ---------- 03 Reviews: straight from the inbox ---------- */
+/* ---------- 04 Reviews: straight from the inbox ---------- */
 function Reviews() {
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="border-y border-[#DAD8CF] bg-white">
       <div className="wrap grid gap-10 py-16 md:py-[88px] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
         <div className="flex min-w-0 flex-col gap-3.5">
-          <Eyebrow className="text-[#C2400C]">03 / Reviews</Eyebrow>
+          <Eyebrow className="text-[#C2400C]">04 / Reviews</Eyebrow>
           <h2 id="reviews-title" className="stretch-75 m-0 text-[clamp(40px,4.4vw,52px)] font-extrabold leading-[0.95]">
             Straight from my inbox.
           </h2>
@@ -353,7 +442,7 @@ function Reviews() {
   );
 }
 
-/* ---------- 04 Book a call ---------- */
+/* ---------- 05 Book a call ---------- */
 function BookCall() {
   // GoHighLevel's script resizes the calendar to its content
   useEffect(() => {
@@ -385,7 +474,7 @@ function BookCall() {
     <section id="book" aria-labelledby="book-title" className="wrap py-16 md:py-[88px]">
       <div className="grid gap-8 rounded-[24px] bg-lm-accent p-5 sm:p-8 md:rounded-[32px] md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-10">
         <div className="flex min-w-0 flex-col gap-4">
-          <Eyebrow>04 / Book a call</Eyebrow>
+          <Eyebrow>05 / Book a call</Eyebrow>
           <h2 id="book-title" className="stretch-72 m-0 text-[clamp(44px,5.4vw,64px)] font-extrabold leading-[0.92]">
             Leads going cold? Let's fix that.
           </h2>
@@ -451,6 +540,7 @@ const Index = () => {
         <Stages />
         <VoiceDemo />
         <Work />
+        <Demos />
         <History />
         <Reviews />
         <BookCall />

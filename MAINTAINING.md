@@ -102,6 +102,7 @@ The file is split into labelled blocks. Find the block, edit the text between th
 | Google title and description | `SEO` |
 | Photo, or black & white vs colour | `PROFILE.portrait`, `PROFILE.portraitBlackAndWhite` |
 | Projects | `PROJECTS` (see below) |
+| Homepage demo section ("What do you run?") | `DEMOS` (one entry per business, by project slug) |
 
 ### Adding a project
 

@@ -280,6 +280,7 @@ export function TimelineGrid({
 /* ---------- Header for the homepage and 404 ---------- */
 const NAV = [
   { label: "Work", to: "/#work" },
+  { label: "Demos", to: "/#demos" },
   { label: "History", to: "/#history" },
   { label: "Reviews", to: "/#reviews" },
 ];

@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import App from "@/App";
-import { HOME, PROJECTS } from "@/data/site";
+import { DEMOS, HOME, PROJECTS } from "@/data/site";
 
 beforeAll(() => {
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
@@ -36,6 +36,17 @@ describe("pages", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HOME.headlineLead);
     PROJECTS.forEach((p) => {
       expect(document.querySelector(`a[href="/work/${p.slug}"]`), p.slug).not.toBeNull();
+    });
+  });
+
+  it("switches the demo when a business is picked", () => {
+    visit("/");
+    DEMOS.items.forEach((d) => {
+      const project = PROJECTS.find((p) => p.slug === d.slug);
+      expect(project, d.slug).toBeDefined();
+      fireEvent.click(screen.getByRole("tab", { name: new RegExp(d.business) }));
+      expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+      expect(screen.getByRole("tabpanel")).toHaveTextContent(project!.name);
     });
   });
 

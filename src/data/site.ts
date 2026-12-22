@@ -57,12 +57,6 @@ export interface Project {
   kind: "client" | "demo";
   /** featured client projects get a large case on the homepage */
   featured?: boolean;
-  /** demo builds only: shows a picture card under the board on the homepage. The text is the small line above the name. */
-  spotlight?: string;
-  /** spotlight card at half width, picture on top, so two sit side by side */
-  spotlightHalf?: boolean;
-  /** link text on the spotlight card (defaults to "See the dashboard") */
-  spotlightCta?: string;
   /** big title on the project page */
   name: string;
   /** headline of the large case on the homepage */
@@ -777,7 +771,6 @@ export const PROJECTS: Project[] = [
     slug: "apex-dashboard",
     code: "D-05",
     kind: "demo",
-    spotlight: "Demo build · sample data",
     name: "Lead Dashboard",
     title: "Apex Roofing: lead to won job",
     category: "Demo build · Custom GHL dashboard",
@@ -818,9 +811,6 @@ export const PROJECTS: Project[] = [
     slug: "kettle-creek",
     code: "D-06",
     kind: "demo",
-    spotlight: "Demo build · AC and heating",
-    spotlightHalf: true,
-    spotlightCta: "See the funnel",
     name: "Kettle Creek",
     title: "Kettle Creek: missed call to booked visit",
     category: "Demo build · AC and heating funnel",
@@ -889,9 +879,6 @@ export const PROJECTS: Project[] = [
     slug: "odette-skin-studio",
     code: "D-07",
     kind: "demo",
-    spotlight: "Demo build · med spa",
-    spotlightHalf: true,
-    spotlightCta: "See the funnel",
     name: "Odette",
     title: "Odette: first look to free consult",
     category: "Demo build · Med spa funnel",
@@ -1021,6 +1008,54 @@ export const PROJECTS: Project[] = [
     ctaLine: "Got a course people don't finish?",
   },
 ];
+
+/* ---------- 02 / Demos on the homepage ----------
+   One button per business. Add a demo here by its project slug.
+   Demos left out of this list show up under "More demo builds". */
+
+export const DEMOS = {
+  title: "What do you run?",
+  intro: "Working GoHighLevel builds for made-up companies. Pick the one closest to yours.",
+  items: [
+    {
+      slug: "kettle-creek",
+      business: "AC and heating",
+      pain: "Missed calls",
+      line: "The AC dies, the line is busy, and the homeowner can still book on their own.",
+      steps: ["Says what's wrong", "Picks a two-hour window", "Gets a reminder before the visit"],
+      image: "/images/demo-kettle-creek.webp",
+      frame: "Kettle Creek · Sales page",
+    },
+    {
+      slug: "odette-skin-studio",
+      business: "Med spa",
+      pain: "Unsure first-timers",
+      line: "Tap the part of the face you care about, see the price, then book a free consult.",
+      steps: ["Taps a spot on the face", "Sees the treatment and price", "Books a free consult"],
+      image: "/images/demo-odette-face.webp",
+      imagePosition: "0% 60%",
+      frame: "Odette · Where do you want to start?",
+    },
+    {
+      slug: "easy-mile",
+      business: "Online course",
+      pain: "Students who drift off",
+      line: "An eight-week 5K course that opens one week at a time and emails people back in.",
+      steps: ["Signs up for free", "Week 1 opens right away", "An email brings them back each week"],
+      image: "/images/demo-easy-mile.webp",
+      frame: "Easy Mile · Sales page",
+    },
+    {
+      slug: "apex-roofing",
+      business: "Roofing",
+      pain: "Leads that go quiet",
+      line: "A free roof guide brings the lead in, and follow-up emails run until they book an inspection.",
+      steps: ["Asks for the free guide", "Gets emails until they book", "Books a roof inspection"],
+      image: "/images/demo-apex.webp",
+      frame: "Apex Roofing · Landing page",
+    },
+  ],
+};
 
 /* ---------- Helpers (no need to edit) ---------- */
 
