@@ -953,6 +953,73 @@ export const PROJECTS: Project[] = [
     ],
     ctaLine: "Want more consults on the calendar?",
   },
+  {
+    slug: "easy-mile",
+    code: "D-08",
+    kind: "demo",
+    name: "Easy Mile",
+    title: "Easy Mile: free signup to first 5K",
+    category: "Demo build · Course funnel",
+    system: "Course funnel",
+    inside: "4 pages · 24 lessons · 3 workflows",
+    badge: "Demo build",
+    summary:
+      "A GoHighLevel course and the funnel that fills it. Someone signs up free, week 1 opens right away, and a new week unlocks every 7 days with an email to bring them back. Demo build for a made-up running coach.",
+    thumbnail: "/images/demo-easy-mile.webp",
+    images: [
+      { src: "/images/demo-easy-mile.webp", caption: "Sales page", frame: "Easy Mile · Sales page", tag: "Demo build" },
+      { src: "/images/demo-easy-mile-plan.webp", caption: "All eight weeks on one chart. Every dash is running, every gap is walking", frame: "The plan", tag: "Demo build" },
+      { src: "/images/demo-easy-mile-lesson.webp", caption: "The sales page shows what a lesson looks like before anyone signs up", frame: "Inside a lesson", tag: "Demo build" },
+      { src: "/images/demo-easy-mile-thanks.webp", caption: "Thank-you page, with what to do before the first run", frame: "Thank you", tag: "Demo build" },
+    ],
+    primaryLink: { label: "Open the demo", href: "https://link.funnelgenie.io/preview/hqPh473kcfEcvXHP187s", note: "Made-up coach, real funnel" },
+    specs: [
+      { label: "Type", value: "Demo build" },
+      { label: "Industry", value: "Online course" },
+      { label: "Pages", value: "Sales · signup · thank you · login" },
+      { label: "Course", value: "8 weeks, 24 lessons" },
+      { label: "Workflows", value: "3" },
+      { label: "Built with", value: "GHL funnel · form · course · workflows" },
+    ],
+    problem:
+      "Someone signs up for a course, gets busy and forgets about it. Handing them every lesson on day one doesn't help.",
+    solution:
+      "A course that opens one week at a time, an email each time a new week unlocks, and one short lesson to read before each run.",
+    workflows: [
+      {
+        title: "Open the course",
+        intro: "The signup form gives the student access on its own, so nobody has to add them by hand.",
+        steps: [
+          { kind: "trigger", label: "Signup form submitted" },
+          { kind: "action", label: "Tag: easy-mile-student" },
+          { kind: "action", label: "Give access to the course" },
+          { kind: "end", label: "End" },
+        ],
+      },
+      {
+        title: "Weekly emails",
+        intro: "Each email goes out after its week has unlocked, so the button always leads to something new.",
+        steps: [
+          { kind: "trigger", label: "Course access given" },
+          { kind: "action", label: "Email: week 1 is open" },
+          { kind: "wait", label: "Wait 8 days", detail: "One extra day, so the email never beats the unlock" },
+          { kind: "action", label: "Email: week 2 is open" },
+          { kind: "wait", label: "Wait 7 days", detail: "Repeats with a new email up to week 8" },
+          { kind: "end", label: "End" },
+        ],
+      },
+      {
+        title: "Finished the course",
+        intro: "The last lesson gets a proper send-off.",
+        steps: [
+          { kind: "trigger", label: "Course completed" },
+          { kind: "action", label: "Email: you ran a 5K" },
+          { kind: "end", label: "End" },
+        ],
+      },
+    ],
+    ctaLine: "Got a course people don't finish?",
+  },
 ];
 
 /* ---------- Helpers (no need to edit) ---------- */
