@@ -215,7 +215,7 @@ export function BrowserFrame({
         )}
         <span className="flex shrink-0 items-center gap-4">
           {shot.scroll && <span className="hidden text-lm-muted sm:inline">SCROLL INSIDE ↓</span>}
-          <LiveTag />
+          {shot.tag ? <span className="uppercase">{shot.tag}</span> : <LiveTag />}
         </span>
       </div>
       {shot.scroll ? (

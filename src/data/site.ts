@@ -26,6 +26,8 @@ export interface Shot {
   frame?: string;
   /** a full-page screenshot: shown in a frame you can scroll inside */
   scroll?: boolean;
+  /** replaces the green "LIVE" label in the frame, e.g. "Sample data" */
+  tag?: string;
 }
 
 export interface WorkflowStep {
@@ -55,6 +57,8 @@ export interface Project {
   kind: "client" | "demo";
   /** featured client projects get a large case on the homepage */
   featured?: boolean;
+  /** demo builds only: shows a picture card under the board on the homepage. The text is the small line above the name. */
+  spotlight?: string;
   /** big title on the project page */
   name: string;
   /** headline of the large case on the homepage */
@@ -764,6 +768,47 @@ export const PROJECTS: Project[] = [
       },
     ],
     ctaLine: "Want to know where your leads come from?",
+  },
+  {
+    slug: "apex-dashboard",
+    code: "D-05",
+    kind: "demo",
+    spotlight: "Demo build · sample data",
+    name: "Lead Dashboard",
+    title: "Apex Roofing: lead to won job",
+    category: "Demo build · Custom GHL dashboard",
+    system: "Custom GHL dashboard",
+    inside: "Lead funnel · pipeline value · lead sources",
+    badge: "Demo build",
+    summary:
+      "One GoHighLevel screen that shows a roofing company how many leads came in, what the open jobs are worth, and which step leads stall at. Demo build, filled with 64 sample leads.",
+    thumbnail: "/images/demo-apex-dashboard.webp",
+    images: [
+      {
+        src: "/images/demo-apex-dashboard-full.webp",
+        caption: "The full dashboard in GoHighLevel, with sample data",
+        frame: "Apex Roofing · Lead to won job",
+        tag: "Sample data",
+      },
+    ],
+    specs: [
+      { label: "Type", value: "Demo build" },
+      { label: "Industry", value: "Roofing" },
+      { label: "Data", value: "64 sample leads" },
+      { label: "Tracks", value: "New leads · open value · won value" },
+      { label: "Reports", value: "Funnel · stages · lead sources" },
+      { label: "Built with", value: "GHL custom dashboard" },
+    ],
+    steps: {
+      title: "What it answers.",
+      items: [
+        { title: "How many leads came in?", text: "New leads for the last 30 days, at the top of the screen." },
+        { title: "What is the open work worth?", text: "The dollar value of every job still in play." },
+        { title: "Where do leads stall?", text: "A funnel from new lead to won job, with the conversion at each step." },
+        { title: "Which source wins jobs?", text: "Leads, open, won and lost for every lead source." },
+      ],
+    },
+    ctaLine: "Want to see your pipeline on one screen?",
   },
 ];
 
