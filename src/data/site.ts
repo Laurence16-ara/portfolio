@@ -1058,6 +1058,7 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "Online course",
       headline: "From a free signup to a first 5K",
       image: "/images/demo-easy-mile.webp",
+      video: { src: "/videos/easy-mile.mp4", poster: "/images/demo-easy-mile-video.webp", length: "1:01" },
     },
   ],
 };
