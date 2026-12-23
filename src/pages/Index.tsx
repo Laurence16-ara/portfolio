@@ -22,6 +22,7 @@ import {
   VOICE,
   demoProjects,
   getProject,
+  type DemoItem,
 } from "@/data/site";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import { cn } from "@/lib/utils";
@@ -214,21 +215,68 @@ function Work() {
   );
 }
 
-/* ---------- 02 Demos: pick the business closest to yours ---------- */
+/* ---------- 02 Demos: one player, one list ---------- */
+function DemoVideo({ video, name, active }: { video: NonNullable<DemoItem["video"]>; name: string; active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  // Picking another demo pauses this one
+  useEffect(() => {
+    if (!active) ref.current?.pause();
+  }, [active]);
+
+  return (
+    <div className="relative">
+      <video
+        ref={ref}
+        src={video.src}
+        poster={video.poster}
+        preload="none"
+        controls={started}
+        playsInline
+        onPlay={() => setStarted(true)}
+        aria-label={`${name} demo video`}
+        className="block aspect-video w-full bg-lm-ink"
+      />
+      {!started && (
+        <button
+          type="button"
+          onClick={() => {
+            setStarted(true);
+            void ref.current?.play();
+          }}
+          aria-label={`Play the ${name} video, ${video.length}`}
+          className="group absolute inset-0 flex items-center justify-center"
+        >
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-lm-accent transition-transform group-hover:scale-105 md:h-24 md:w-24">
+            <svg viewBox="0 0 34 34" className="h-7 w-7 md:h-9 md:w-9" aria-hidden="true">
+              <path d="M10 5 L29 17 L10 29 Z" fill="#141414" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Demos() {
   const [active, setActive] = useState(0);
+  const stage = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const more = demoProjects.filter((d) => !DEMOS.items.some((i) => i.slug === d.slug));
 
-  // Arrow keys, Home and End move between the business buttons
+  // On phones the list sits under the player, so bring the player back into view
+  const pick = (i: number) => {
+    setActive(i);
+    stage.current?.scrollIntoView({ block: "nearest" });
+  };
+
+  // Arrow keys, Home and End move through the list
   const onKeyDown = (e: KeyboardEvent) => {
     const last = DEMOS.items.length - 1;
-    const target = {
-      ArrowRight: active === last ? 0 : active + 1,
-      ArrowLeft: active === 0 ? last : active - 1,
-      Home: 0,
-      End: last,
-    }[e.key];
+    const next = active === last ? 0 : active + 1;
+    const previous = active === 0 ? last : active - 1;
+    const target = { ArrowDown: next, ArrowRight: next, ArrowUp: previous, ArrowLeft: previous, Home: 0, End: last }[e.key];
     if (target === undefined) return;
     e.preventDefault();
     setActive(target);
@@ -236,111 +284,108 @@ function Demos() {
   };
 
   return (
-    <section id="demos" aria-labelledby="demos-title" className="wrap flex flex-col gap-6 pt-16 md:gap-8 md:pt-[88px]">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-2.5">
-          <Eyebrow className="text-[#C2400C]">02 / Demos</Eyebrow>
-          <h2 id="demos-title" className="stretch-75 m-0 text-[clamp(40px,5vw,58px)] font-extrabold leading-[0.95]">
-            {DEMOS.title}
-          </h2>
-        </div>
-        <p className="m-0 max-w-[400px] text-base leading-[1.55] text-lm-body">{DEMOS.intro}</p>
-      </div>
-
-      <div role="tablist" aria-label="Type of business" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-        {DEMOS.items.map((d, i) => (
-          <button
-            key={d.slug}
-            ref={(el) => {
-              tabs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`demo-tab-${d.slug}`}
-            aria-selected={i === active}
-            aria-controls={`demo-panel-${d.slug}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            className={cn(
-              "flex flex-col gap-1 rounded-2xl px-3.5 py-3.5 text-left transition-colors md:px-5 md:py-[18px]",
-              i === active ? "bg-lm-accent" : "bg-white hover:bg-[#FBE3D8]",
-            )}
-          >
-            <b className="stretch-75 text-xl font-extrabold leading-[1.05] md:text-[26px]">{d.business}</b>
-            <span className="text-[13px] leading-[1.35] md:text-[15px]">{d.pain}</span>
-          </button>
-        ))}
-      </div>
-
-      {DEMOS.items.map((d, i) => {
-        const p = getProject(d.slug);
-        if (!p) return null;
-        return (
-          <div
-            key={d.slug}
-            role="tabpanel"
-            id={`demo-panel-${d.slug}`}
-            aria-labelledby={`demo-tab-${d.slug}`}
-            hidden={i !== active}
-            className={cn(
-              "items-center gap-6 rounded-[22px] bg-lm-ink p-3.5 pb-6 text-lm-paper md:rounded-[28px] md:p-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-9",
-              i === active && "grid",
-            )}
-          >
-            <div className="overflow-hidden rounded-2xl bg-lm-paper text-lm-ink">
-              <div className="px-4 py-2.5 font-mono text-[11px] uppercase">{d.frame}</div>
-              <Img
-                src={d.image}
-                alt={`${p.name} demo build`}
-                className="block aspect-[2/1] w-full object-cover"
-                style={{ objectPosition: d.imagePosition ?? "0% 0%" }}
-              />
-            </div>
-            <div className="flex flex-col gap-[18px] px-1.5 lg:py-3 lg:pl-0 lg:pr-6">
-              <span className="self-start rounded-full bg-lm-accent px-3 py-1.5 font-mono text-[11px] uppercase text-lm-ink">
-                {p.badge}
-              </span>
-              <h3 className="stretch-75 m-0 text-4xl font-extrabold leading-[0.98] md:text-[46px]">{p.name}</h3>
-              <p className="m-0 text-[17px] leading-[1.5] text-[#D6D5CD]">{d.line}</p>
-              <ol className="m-0 flex list-none flex-col p-0">
-                {d.steps.map((s) => (
-                  <li key={s} className="flex gap-3.5 border-t border-[#3A3A36] py-[11px] text-base">
-                    <span className="text-lm-accent" aria-hidden="true">
-                      ↗
-                    </span>
-                    {s}
-                  </li>
-                ))}
-              </ol>
-              <div className="flex flex-wrap gap-2.5">
-                {p.primaryLink && (
-                  <a href={p.primaryLink.href} {...external} className="pill pill-accent px-5" aria-label={`Open the ${p.name} demo`}>
-                    Open the demo
-                  </a>
-                )}
-                <Link
-                  to={`/work/${p.slug}`}
-                  className="pill border border-lm-paper px-5 font-semibold text-lm-paper"
-                  aria-label={`How ${p.name} is built`}
-                >
-                  How it's built
-                </Link>
-              </div>
-            </div>
+    <section id="demos" aria-labelledby="demos-title" className="bg-[#E7E5DC]">
+      <div className="wrap flex flex-col gap-6 py-16 md:gap-8 md:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-2.5">
+            <Eyebrow className="text-[#A83508]">02 / Demos</Eyebrow>
+            <h2 id="demos-title" className="stretch-75 m-0 text-[clamp(40px,5vw,58px)] font-extrabold leading-[0.95]">
+              {DEMOS.title}
+            </h2>
           </div>
-        );
-      })}
+          <p className="m-0 max-w-[430px] text-base leading-[1.55] text-lm-body">{DEMOS.intro}</p>
+        </div>
 
-      {more.length > 0 && (
-        <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] uppercase text-lm-body">
-          <span className="text-lm-ink">More demo builds:</span>
-          {more.map((d) => (
-            <Link key={d.slug} to={`/work/${d.slug}`} className="inline-flex min-h-[32px] items-center underline hover:text-[#C2400C]">
-              {d.name}
-            </Link>
-          ))}
-        </p>
-      )}
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-7">
+          <div ref={stage} className="min-w-0 scroll-mt-[88px]">
+            {DEMOS.items.map((d, i) => {
+              const p = getProject(d.slug);
+              if (!p) return null;
+              return (
+                <div key={d.slug} role="tabpanel" id={`demo-panel-${d.slug}`} aria-labelledby={`demo-tab-${d.slug}`} hidden={i !== active}>
+                  <div className="overflow-hidden rounded-[18px] bg-lm-ink md:rounded-[26px]">
+                    {d.video ? (
+                      <DemoVideo video={d.video} name={p.name} active={i === active} />
+                    ) : (
+                      <a href={p.primaryLink?.href} {...external} aria-label={`Open the ${p.name} demo`} className="block">
+                        <Img
+                          src={d.image}
+                          alt={`${p.name}, demo build`}
+                          className="block aspect-video w-full object-cover"
+                          style={{ objectPosition: d.imagePosition ?? "0% 0%" }}
+                        />
+                      </a>
+                    )}
+                  </div>
+                  <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
+                    <div className="flex min-w-0 flex-col gap-1.5">
+                      <h3 className="stretch-75 m-0 text-balance text-[28px] font-extrabold leading-[1.02] md:text-[34px]">{d.headline}</h3>
+                      <span className="text-base text-lm-body">{p.name}, demo build</span>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap gap-2.5">
+                      {p.primaryLink && (
+                        <a href={p.primaryLink.href} {...external} className="pill pill-ink px-5" aria-label={`Open the ${p.name} demo`}>
+                          Open the demo
+                        </a>
+                      )}
+                      <Link to={`/work/${p.slug}`} className="pill pill-outline px-5" aria-label={`How ${p.name} is built`}>
+                        How it's built
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div role="tablist" aria-label="Demos" aria-orientation="vertical" onKeyDown={onKeyDown} className="flex min-w-0 flex-col gap-1.5">
+            {DEMOS.items.map((d, i) => (
+              <button
+                key={d.slug}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`demo-tab-${d.slug}`}
+                aria-selected={i === active}
+                aria-controls={`demo-panel-${d.slug}`}
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => pick(i)}
+                className={cn(
+                  "grid grid-cols-[112px_minmax(0,1fr)] items-center gap-3.5 rounded-2xl p-2.5 text-left transition-colors lg:grid-cols-[132px_minmax(0,1fr)]",
+                  i === active ? "bg-white" : "hover:bg-[#F4F3EE]",
+                )}
+              >
+                <Img
+                  src={d.image}
+                  alt=""
+                  className="block aspect-[16/10] w-full rounded-[9px] object-cover"
+                  style={{ objectPosition: d.imagePosition ?? "0% 0%" }}
+                />
+                <span className="flex flex-col gap-0.5">
+                  <b className="stretch-75 text-[21px] font-extrabold leading-[1.05]">{getProject(d.slug)?.name}</b>
+                  <span className="text-sm text-lm-body">{d.business}</span>
+                  <span className={cn("font-mono text-[11px] uppercase", i === active ? "text-[#A83508]" : "text-lm-muted")}>
+                    {d.video ? `Video · ${d.video.length}` : "Live demo"}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {more.length > 0 && (
+          <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] uppercase text-lm-body">
+            <span className="text-lm-ink">More demo builds:</span>
+            {more.map((d) => (
+              <Link key={d.slug} to={`/work/${d.slug}`} className="inline-flex min-h-[32px] items-center underline hover:text-[#A83508]">
+                {d.name}
+              </Link>
+            ))}
+          </p>
+        )}
+      </div>
     </section>
   );
 }

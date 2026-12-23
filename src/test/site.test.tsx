@@ -3,6 +3,7 @@ import App from "@/App";
 import { DEMOS, HOME, PROJECTS } from "@/data/site";
 
 beforeAll(() => {
+  HTMLMediaElement.prototype.pause = vi.fn();
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
   Element.prototype.scrollIntoView = vi.fn();
 });
@@ -39,7 +40,7 @@ describe("pages", () => {
     });
   });
 
-  it("switches the demo when a business is picked", () => {
+  it("switches the demo when one is picked from the list", () => {
     visit("/");
     DEMOS.items.forEach((d) => {
       const project = PROJECTS.find((p) => p.slug === d.slug);

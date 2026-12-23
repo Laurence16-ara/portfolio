@@ -1010,49 +1010,52 @@ export const PROJECTS: Project[] = [
 ];
 
 /* ---------- 02 / Demos on the homepage ----------
-   One button per business. Add a demo here by its project slug.
+   One player, one list. Add a demo here by its project slug.
+   No video yet? Leave `video` out: the player shows the picture and links to the demo.
+   To add one, put the .mp4 in /public/videos and fill in `video`.
    Demos left out of this list show up under "More demo builds". */
 
-export const DEMOS = {
-  title: "What do you run?",
-  intro: "Working GoHighLevel builds for made-up companies. Pick the one closest to yours.",
+export interface DemoItem {
+  slug: string;
+  business: string;
+  /** headline under the player */
+  headline: string;
+  /** shown in the list, and in the player while there's no video */
+  image: string;
+  /** which part of the picture to keep when it's cropped, e.g. "0% 60%" */
+  imagePosition?: string;
+  video?: { src: string; poster: string; length: string };
+}
+
+export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
+  title: "See how it's built.",
+  intro: "Working GoHighLevel builds for made-up companies. Watch one, or open it and click around yourself.",
   items: [
+    {
+      slug: "apex-roofing",
+      business: "Roofing",
+      headline: "From a free roof guide to a booked inspection",
+      image: "/images/demo-apex.webp",
+      video: { src: "/videos/apex-roofing.mp4", poster: "/images/demo-apex-video.webp", length: "1:08" },
+    },
     {
       slug: "kettle-creek",
       business: "AC and heating",
-      pain: "Missed calls",
-      line: "The AC dies, the line is busy, and the homeowner can still book on their own.",
-      steps: ["Says what's wrong", "Picks a two-hour window", "Gets a reminder before the visit"],
+      headline: "From a missed call to a booked visit",
       image: "/images/demo-kettle-creek.webp",
-      frame: "Kettle Creek · Sales page",
     },
     {
       slug: "odette-skin-studio",
       business: "Med spa",
-      pain: "Unsure first-timers",
-      line: "Tap the part of the face you care about, see the price, then book a free consult.",
-      steps: ["Taps a spot on the face", "Sees the treatment and price", "Books a free consult"],
+      headline: "From a first look to a free consult",
       image: "/images/demo-odette-face.webp",
       imagePosition: "0% 60%",
-      frame: "Odette · Where do you want to start?",
     },
     {
       slug: "easy-mile",
       business: "Online course",
-      pain: "Students who drift off",
-      line: "An eight-week 5K course that opens one week at a time and emails people back in.",
-      steps: ["Signs up for free", "Week 1 opens right away", "An email brings them back each week"],
+      headline: "From a free signup to a first 5K",
       image: "/images/demo-easy-mile.webp",
-      frame: "Easy Mile · Sales page",
-    },
-    {
-      slug: "apex-roofing",
-      business: "Roofing",
-      pain: "Leads that go quiet",
-      line: "A free roof guide brings the lead in, and follow-up emails run until they book an inspection.",
-      steps: ["Asks for the free guide", "Gets emails until they book", "Books a roof inspection"],
-      image: "/images/demo-apex.webp",
-      frame: "Apex Roofing · Landing page",
     },
   ],
 };
