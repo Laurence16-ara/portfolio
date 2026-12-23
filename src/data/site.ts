@@ -1064,7 +1064,14 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "Roofing",
       headline: "From a free roof guide to a booked inspection",
       image: "/images/demo-apex.webp",
-      video: { src: "/videos/apex-roofing.mp4", poster: "/images/demo-apex-video.webp", length: "1:08" },
+      video: { src: "/videos/apex-roofing-built.mp4", poster: "/images/demo-apex-built-video.webp", length: "1:02" },
+    },
+    {
+      slug: "truecare-dental",
+      business: "Cosmetic dentist",
+      headline: "From one simple question to a booked visit",
+      image: "/images/demo-truecare.webp",
+      video: { src: "/videos/truecare-dental.mp4", poster: "/images/demo-truecare-video.webp", length: "1:00" },
     },
     {
       slug: "easy-mile",
