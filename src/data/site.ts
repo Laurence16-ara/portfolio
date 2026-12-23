@@ -839,7 +839,7 @@ export const PROJECTS: Project[] = [
       { src: "/images/demo-kettle-creek-booking.webp", caption: "Booking page with a GHL calendar", frame: "Book a visit", tag: "Demo build" },
       { src: "/images/demo-kettle-creek-plan.webp", caption: "The monthly care plan offer", frame: "Care plan", tag: "Demo build" },
     ],
-    primaryLink: { label: "Open the demo", href: "https://link.funnelgenie.io/preview/MqoH1fRLQQkjm1MQ5D4h", note: "Made-up company, real funnel" },
+    primaryLink: { label: "Open the demo", href: "https://kettle-creek-ac.laurencemaligaya.com/", note: "Made-up company, real funnel" },
     specs: [
       { label: "Type", value: "Demo build" },
       { label: "Industry", value: "AC and heating" },
@@ -907,7 +907,7 @@ export const PROJECTS: Project[] = [
       { src: "/images/demo-odette-booking.webp", caption: "Booking page with a GHL calendar", frame: "Book a consult", tag: "Demo build" },
       { src: "/images/demo-odette-membership.webp", caption: "The monthly membership page", frame: "Membership", tag: "Demo build" },
     ],
-    primaryLink: { label: "Open the demo", href: "https://link.funnelgenie.io/preview/8UvjuD0pZnkWaGKFoTyk", note: "Made-up studio, real funnel" },
+    primaryLink: { label: "Open the demo", href: "https://odette-skin-studio.laurencemaligaya.com/", note: "Made-up studio, real funnel" },
     specs: [
       { label: "Type", value: "Demo build" },
       { label: "Industry", value: "Med spa" },
@@ -972,7 +972,7 @@ export const PROJECTS: Project[] = [
       { src: "/images/demo-easy-mile-lesson.webp", caption: "The sales page shows what a lesson looks like before anyone signs up", frame: "Inside a lesson", tag: "Demo build" },
       { src: "/images/demo-easy-mile-thanks.webp", caption: "Thank-you page, with what to do before the first run", frame: "Thank you", tag: "Demo build" },
     ],
-    primaryLink: { label: "Open the demo", href: "https://link.funnelgenie.io/preview/hqPh473kcfEcvXHP187s", note: "Made-up coach, real funnel" },
+    primaryLink: { label: "Open the demo", href: "https://easy-mile-5k.laurencemaligaya.com/", note: "Made-up coach, real funnel" },
     specs: [
       { label: "Type", value: "Demo build" },
       { label: "Industry", value: "Online course" },
