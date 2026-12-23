@@ -264,52 +264,65 @@ export const HOME = {
   ],
 };
 
-/** "My pipeline, in public." Each card is a project slug from PROJECTS, or a project without a page yet. */
-export const PIPELINE: {
-  stage: string;
-  highlight?: boolean;
-  cards: { slug?: string; name: string; text: string; tag: string }[];
-}[] = [
-  {
-    stage: "In build",
-    cards: [
-      {
-        name: "CH Construction",
-        text: "New GHL website for a design-build contractor. Coming-soon page is live.",
-        tag: "Website · Nov 2026",
-      },
-    ],
-  },
-  {
-    stage: "Repaired",
-    cards: [
-      {
-        slug: "bemunchie",
-        name: "Bemunchie",
-        text: "Broken buttons and mobile layouts fixed across three pages.",
-        tag: "Funnel repair",
-      },
-    ],
-  },
-  {
-    stage: "Live",
-    highlight: true,
-    cards: [
-      {
-        slug: "the-french-perspective",
-        name: "The French Perspective",
-        text: "Audit, repair and an A/B-tested VSL page. Repeat client.",
-        tag: "3 projects · ★ 5.0",
-      },
-      {
-        slug: "desert-flour-desserts",
-        name: "Desert Flour Desserts",
-        text: "Bakery website with a custom order form, built in GHL.",
-        tag: "Website · ★ 5.0",
-      },
-    ],
-  },
-];
+/** "Who I've built for." One block of color per client on the homepage.
+    To add a client: copy a block, pick a `color`, and save a tall phone screenshot of the page
+    (538 x 2600) as public/images/work-<name>.webp. The order here is the order on the site. */
+export interface WorkItem {
+  name: string;
+  text: string;
+  /** short note under the text */
+  note: string;
+  color: string;
+  /** true = dark text, for light colors */
+  darkText?: boolean;
+  image: string;
+  /** project page from PROJECTS, or */
+  slug?: string;
+  /** a link to the live site, for a client without a project page */
+  href?: string;
+}
+
+export const WORK: { title: string; items: WorkItem[]; next: { name: string; title: string; button: string } } = {
+  title: "Who I've built for",
+  items: [
+    {
+      name: "CH Construction",
+      text: "A full website for an Arizona design-build contractor, with a blog, a gallery and one consultation form behind every button.",
+      note: "Launching soon",
+      color: "#1D2070",
+      image: "/images/work-ch-construction.webp",
+      href: "https://copelandheritageconstruction.com/home",
+    },
+    {
+      name: "The French Perspective",
+      text: "I checked the tracking, repaired the funnel, then built this sales page and tested it against the old one.",
+      note: "Repeat client, 5.0 on Upwork",
+      color: "#B40418",
+      image: "/images/work-the-french-perspective.webp",
+      slug: "the-french-perspective",
+    },
+    {
+      name: "Desert Flour Desserts",
+      text: "A bakery website with one order form for cakes, cupcakes and cookies.",
+      note: "5.0 on Upwork",
+      color: "#F2B3CA",
+      darkText: true,
+      image: "/images/work-desert-flour-desserts.webp",
+      slug: "desert-flour-desserts",
+    },
+    {
+      name: "Bemunchie",
+      text: "I fixed the broken buttons and phone layouts on three funnel pages, plus the SEO titles.",
+      note: "Funnel repair",
+      color: "#F58A2E",
+      darkText: true,
+      image: "/images/work-bemunchie.webp",
+      slug: "bemunchie",
+    },
+  ],
+  /** the last block, which always stays at the end */
+  next: { name: "Yours next?", title: "Your project goes here.", button: "Book a call" },
+};
 
 /** "Read it like a workflow." Oldest first. */
 export const HISTORY = [

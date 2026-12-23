@@ -1,11 +1,12 @@
 /* ==================================================================
    HOMEPAGE — "LM Pipeline" design
-   Hero → pipeline-stage stats → work board → demos → workflow history
+   Hero → pipeline-stage stats → work shelf → demos → workflow history
    → inbox reviews → book a call → footer.
    All text comes from src/data/site.ts.
    ================================================================== */
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   BOOKING,
@@ -14,12 +15,12 @@ import {
   DEMOS,
   HISTORY,
   HOME,
-  PIPELINE,
   PROFILE,
   REVIEWS,
   SEO,
   STACK,
   VOICE,
+  WORK,
   demoProjects,
   getProject,
   type DemoItem,
@@ -147,69 +148,139 @@ function VoiceDemo() {
   );
 }
 
-/* ---------- 01 Work: an opportunities board ---------- */
+/* ---------- 01 Work: a shelf of clients, one open at a time ----------
+   Phones and tablets: the blocks stack. Desktop: they stand side by side like book spines. */
 function Work() {
-  return (
-    <section id="work" className="bg-lm-ink text-lm-paper">
-      <div className="wrap flex flex-col gap-8 py-16 md:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-2.5">
-            <Eyebrow className="text-lm-accent">01 / Work</Eyebrow>
-            <h2 className="stretch-75 m-0 text-[clamp(40px,5vw,58px)] font-extrabold leading-[0.95]">My pipeline, in public.</h2>
-          </div>
-          <p className="m-0 max-w-[360px] text-base leading-[1.55] text-[#B9B8B0]">
-            Every client project, laid out like a GHL opportunities board.
-          </p>
-        </div>
+  const [open, setOpen] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const blocks = useRef<(HTMLElement | null)[]>([]);
+  const { items, next } = WORK;
 
-        <div className="grid items-start gap-4 md:grid-cols-3">
-          {PIPELINE.map((col) => (
-            <div
-              key={col.stage}
-              className={cn(
-                "flex flex-col gap-3 rounded-[18px] bg-[#1F1F1D] p-3.5",
-                col.highlight && "outline outline-2 -outline-offset-2 outline-lm-accent",
-              )}
-            >
-              <div className={cn("flex justify-between px-1.5 py-1 font-mono text-xs uppercase", col.highlight && "text-lm-accent")}>
-                <span>
-                  {col.stage}
-                  {col.highlight && " ↗"}
-                </span>
-                <span className={col.highlight ? undefined : "text-[#8C8B84]"}>{col.cards.length}</span>
-              </div>
-              {col.cards.map((c) => {
-                const p = c.slug ? getProject(c.slug) : undefined;
-                const body = (
-                  <>
-                    {p?.thumbnail && (
-                      <Img src={p.thumbnail} alt="" className="block h-[150px] w-full object-cover object-top md:h-[130px]" />
-                    )}
-                    <div className="flex flex-col gap-1.5 p-4 md:px-[18px]">
-                      <b className="stretch-85 text-[19px] font-extrabold">{c.name}</b>
-                      <span className="text-sm leading-normal text-lm-body">{c.text}</span>
-                      <span className="mt-0.5 font-mono text-[11px] uppercase text-lm-muted">{c.tag}</span>
-                    </div>
-                  </>
-                );
-                return p ? (
+  const pick = (i: number) => {
+    const before = blocks.current[i]?.getBoundingClientRect().top ?? 0;
+    flushSync(() => setOpen(i));
+    const block = blocks.current[i];
+    if (!block) return;
+    block.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+    // Stacked blocks: the one above just closed, so keep the tapped one on screen
+    if (!window.matchMedia?.("(min-width: 1024px)").matches) {
+      const target = Math.max(72, Math.min(before, window.innerHeight - block.offsetHeight));
+      window.scrollBy({ top: block.getBoundingClientRect().top - target, behavior: "instant" });
+    }
+  };
+
+  const block = (i: number, name: string, colors: CSSProperties, body: ReactNode) => (
+    <article
+      key={name}
+      ref={(el) => {
+        blocks.current[i] = el;
+      }}
+      className={cn(
+        "relative min-w-0 overflow-hidden lg:h-[680px] lg:basis-[72px] lg:transition-[flex-grow] lg:duration-500 xl:basis-[96px]",
+        i === open ? "lg:min-w-[640px] lg:grow" : "lg:min-w-[72px] lg:grow-0",
+      )}
+      style={colors}
+    >
+      <button
+        type="button"
+        hidden={i === open}
+        aria-expanded={i === open}
+        aria-controls={`work-${i}`}
+        onClick={() => pick(i)}
+        className={cn(
+          "stretch-75 h-[76px] w-full items-center whitespace-nowrap px-5 text-left text-[34px] font-extrabold leading-none tracking-[-0.02em] focus-visible:-outline-offset-4 focus-visible:outline-current md:px-10",
+          "lg:h-full lg:px-0 lg:pt-8 lg:text-[48px] lg:transition-[padding] lg:[writing-mode:vertical-rl] lg:hover:pt-12 xl:text-[58px]",
+          i === open ? "hidden" : "flex",
+        )}
+      >
+        {name}
+      </button>
+      <div id={`work-${i}`} hidden={i !== open} className="h-full">
+        {body}
+      </div>
+    </article>
+  );
+
+  const heading = "stretch-75 m-0 font-extrabold leading-[0.9] tracking-[-0.02em] outline-none";
+  const focusRing = "focus-visible:outline-current";
+
+  return (
+    <section id="work" aria-labelledby="work-title">
+      <div className="wrap flex flex-col gap-3 pb-6 pt-16 md:pb-8 md:pt-20">
+        <Eyebrow className="text-[#A83508]">01 / Work</Eyebrow>
+        <h2 id="work-title" className={cn("text-balance text-[64px] md:text-[88px] xl:text-[112px]", heading)}>
+          {WORK.title}
+        </h2>
+      </div>
+
+      <div className="flex flex-col lg:flex-row lg:overflow-x-auto">
+        {items.map((w, i) =>
+          block(
+            i,
+            w.name,
+            { backgroundColor: w.color, color: w.darkText ? "#141414" : "#FFFFFF" },
+            <div className="flex h-full flex-col gap-3 px-5 pt-5 md:flex-row md:justify-between md:gap-10 md:px-10 md:pt-12 lg:max-w-[1100px] lg:px-12">
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-3 md:gap-5">
+                <h3 tabIndex={-1} className={cn("text-[56px] md:text-[64px] lg:text-[52px] xl:text-[82px]", heading)}>
+                  {w.name}
+                </h3>
+                <p className="m-0 max-w-[440px] text-lg leading-[1.4] md:text-[21px]">{w.text}</p>
+                <b>{w.note}</b>
+                {w.slug ? (
                   <Link
-                    key={c.name}
-                    to={`/work/${p.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[14px] bg-lm-paper text-lm-ink no-underline transition-transform hover:-translate-y-0.5"
-                    aria-label={`View project: ${c.name}`}
+                    to={`/work/${w.slug}`}
+                    className={cn("inline-flex min-h-[44px] items-center text-lg font-bold underline", focusRing)}
+                    aria-label={`See the project: ${w.name}`}
                   >
-                    {body}
+                    See the project
                   </Link>
                 ) : (
-                  <article key={c.name} className="flex flex-col overflow-hidden rounded-[14px] bg-lm-paper text-lm-ink">
-                    {body}
-                  </article>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+                  <a
+                    href={w.href}
+                    {...external}
+                    className={cn("inline-flex min-h-[44px] items-center text-lg font-bold underline", focusRing)}
+                    aria-label={`Visit the ${w.name} site`}
+                  >
+                    Visit the site
+                  </a>
+                )}
+              </div>
+              <div className="shelf-rise relative mx-auto w-full max-w-[350px] shrink-0 md:mx-0 md:w-[350px] lg:w-[300px] xl:w-[350px]">
+                <div className="shelf-screen overflow-hidden rounded-t-[36px] border-[10px] border-b-0 border-lm-ink bg-white">
+                  <Img
+                    src={w.image}
+                    alt={`${w.name}, the page on a phone`}
+                    className="shelf-page block w-full"
+                    style={{ aspectRatio: "538 / 2600", animationPlayState: paused ? "paused" : "running" }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPaused(!paused)}
+                  aria-label={paused ? "Play the page preview" : "Pause the page preview"}
+                  className="shelf-pause absolute bottom-3 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-lm-ink text-white focus-visible:outline-white"
+                >
+                  <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden="true" focusable="false">
+                    {paused ? <path d="M4 2l10 6-10 6z" /> : <path d="M3 2h4v12H3zM9 2h4v12H9z" />}
+                  </svg>
+                </button>
+              </div>
+            </div>,
+          ),
+        )}
+        {block(
+          items.length,
+          next.name,
+          { backgroundColor: "#141414", color: "var(--lm-accent)" },
+          <div className="shelf-rise flex flex-col items-start gap-6 px-5 pb-10 pt-6 md:px-10 md:pt-12 lg:w-[640px] lg:gap-8 lg:px-12 xl:w-[800px]">
+            <h3 tabIndex={-1} className={cn("text-balance text-[66px] md:text-[96px] xl:text-[136px]", heading)}>
+              {next.title}
+            </h3>
+            <a href="#book" className={cn("pill pill-accent min-h-[56px] px-8 text-lg", focusRing)}>
+              {next.button}
+            </a>
+          </div>,
+        )}
       </div>
     </section>
   );
