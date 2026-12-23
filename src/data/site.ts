@@ -831,7 +831,7 @@ export const PROJECTS: Project[] = [
       { label: "Type", value: "Demo build" },
       { label: "Industry", value: "AC and heating" },
       { label: "Pages", value: "Sales · booking · thank you · care plan" },
-      { label: "Workflows", value: "5, built and switched off" },
+      { label: "Workflows", value: "5" },
       { label: "Follow-up", value: "Email + text" },
       { label: "Built with", value: "GHL funnel · calendar · form · workflows" },
     ],
@@ -1032,17 +1032,18 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
   intro: "Working GoHighLevel builds for made-up companies. Watch one, or open it and click around yourself.",
   items: [
     {
+      slug: "kettle-creek",
+      business: "AC and heating",
+      headline: "From a missed call to a booked visit",
+      image: "/images/demo-kettle-creek.webp",
+      video: { src: "/videos/kettle-creek.mp4", poster: "/images/demo-kettle-creek-video.webp", length: "1:04" },
+    },
+    {
       slug: "apex-roofing",
       business: "Roofing",
       headline: "From a free roof guide to a booked inspection",
       image: "/images/demo-apex.webp",
       video: { src: "/videos/apex-roofing.mp4", poster: "/images/demo-apex-video.webp", length: "1:08" },
-    },
-    {
-      slug: "kettle-creek",
-      business: "AC and heating",
-      headline: "From a missed call to a booked visit",
-      image: "/images/demo-kettle-creek.webp",
     },
     {
       slug: "odette-skin-studio",
