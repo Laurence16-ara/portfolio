@@ -1,7 +1,7 @@
 /* ==================================================================
    HOMEPAGE — "LM Pipeline" design
    Hero → pipeline-stage stats → work shelf → demos → workflow history
-   → inbox reviews → book a call → footer.
+   → inbox reviews → about + questions → book a call → footer.
    All text comes from src/data/site.ts.
    ================================================================== */
 
@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
 import {
+  ABOUT,
   BOOKING,
   CHAT,
   CONTACT,
@@ -565,7 +566,73 @@ function Reviews() {
   );
 }
 
-/* ---------- 05 Book a call ---------- */
+/* ---------- 05 About: a GHL contact record, with questions as notes ---------- */
+function About() {
+  const tag = "rounded-full px-3 py-1.5 font-mono text-xs uppercase";
+  return (
+    <section id="about" aria-labelledby="about-title" className="wrap flex flex-col gap-7 pt-16 md:gap-11 md:pt-[88px]">
+      <div className="flex flex-col gap-3.5">
+        <Eyebrow className="text-[#C2400C]">05 / About</Eyebrow>
+        <h2
+          id="about-title"
+          className="stretch-72 text-balance m-0 text-[clamp(48px,6.9vw,88px)] font-extrabold leading-[0.92] tracking-[-0.01em]"
+        >
+          {ABOUT.title}
+        </h2>
+      </div>
+
+      <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-5">
+        <div className="grid min-w-0 overflow-hidden rounded-[28px] bg-white md:grid-cols-2 lg:grid-cols-1">
+          <div className="h-[300px] overflow-hidden bg-lm-accent md:h-full md:min-h-[340px] lg:h-[340px]">
+            <Img
+              src={PROFILE.portrait}
+              fallback={PROFILE.portraitFallback}
+              alt={PROFILE.name}
+              className="h-full w-full object-cover object-bottom mix-blend-multiply grayscale"
+            />
+          </div>
+          <div className="flex min-w-0 flex-col gap-3.5 p-6">
+            <h3 className="stretch-74 m-0 text-[34px] font-extrabold leading-none">{PROFILE.name}</h3>
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+              {ABOUT.tags.map((t) => (
+                <li key={t} className={cn(tag, "bg-lm-paper")}>
+                  {t}
+                </li>
+              ))}
+              <li className={cn(tag, "bg-lm-ink text-lm-paper")}>{ABOUT.status}</li>
+            </ul>
+            <dl className="m-0">
+              {ABOUT.fields.map((f) => (
+                <div key={f.label} className="flex flex-col gap-0.5 border-t border-[#DAD8CF] py-3">
+                  <dt className="font-mono text-xs uppercase text-lm-muted">{f.label}</dt>
+                  <dd className="m-0 text-[17px] font-bold">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-col gap-2.5 rounded-[18px] bg-lm-ink px-5 py-6 text-lm-paper md:px-[26px] md:py-7">
+            <span className="font-mono text-[13px] uppercase text-[#FF8A5E]">{ABOUT.noteLabel}</span>
+            <p className="m-0 text-xl font-medium leading-[1.4] md:text-[23px]">{ABOUT.note}</p>
+          </div>
+          {ABOUT.questions.map((x) => (
+            <div
+              key={x.q}
+              className="grid gap-2 rounded-[18px] bg-white p-5 md:grid-cols-[250px_minmax(0,1fr)] md:gap-7 md:px-[26px] md:py-[22px]"
+            >
+              <h3 className="stretch-80 text-balance m-0 text-[23px] font-extrabold leading-[1.1]">{x.q}</h3>
+              <p className="m-0 text-base leading-[1.55] text-lm-body md:text-[17px]">{x.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 06 Book a call ---------- */
 function BookCall() {
   // GoHighLevel's script resizes the calendar to its content
   useEffect(() => {
@@ -597,7 +664,7 @@ function BookCall() {
     <section id="book" aria-labelledby="book-title" className="wrap py-16 md:py-[88px]">
       <div className="grid gap-8 rounded-[24px] bg-lm-accent p-5 sm:p-8 md:rounded-[32px] md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-10">
         <div className="flex min-w-0 flex-col gap-4">
-          <Eyebrow>05 / Book a call</Eyebrow>
+          <Eyebrow>06 / Book a call</Eyebrow>
           <h2 id="book-title" className="stretch-72 m-0 text-[clamp(44px,5.4vw,64px)] font-extrabold leading-[0.92]">
             Leads going cold? Let's fix that.
           </h2>
@@ -672,6 +739,7 @@ const Index = () => {
         <Demos />
         <History />
         <Reviews />
+        <About />
         <BookCall />
       </main>
       <Footer />

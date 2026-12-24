@@ -236,6 +236,49 @@ export const PRIVACY = {
   ],
 };
 
+/* ---------- About + questions (homepage, laid out like a GHL contact record) ---------- */
+
+export const ABOUT = {
+  title: "You check your leads. Check me too.",
+  tags: ["Funnels", "Workflows"],
+  /** black tag after the others */
+  status: "Open for builds",
+  fields: [
+    { label: "Role", value: "GoHighLevel specialist" },
+    { label: "Based in", value: PROFILE.location },
+    { label: "Before GHL", value: "3 years in conversational sales" },
+    { label: "Studied", value: "BS Information Technology, PUP" },
+    { label: "Replies", value: CONTACT.replyTime },
+    { label: "Upwork", value: "Top Rated Plus, 100% Job Success" },
+  ] satisfies Spec[],
+  noteLabel: "Pinned note",
+  note: "I'm Laurence. I build GoHighLevel funnels and follow-up from Santa Rosa, Laguna, in the Philippines. Before this I spent three years in conversational sales, talking to leads all day. I learned what gets a reply and what makes people go quiet. I also have an IT degree, so I like knowing why something broke.",
+  questions: [
+    {
+      q: "Whose account is it built in?",
+      a: "Yours. Your funnels, workflows and contacts stay in your GHL account, and you keep all of it.",
+    },
+    { q: "How do you charge?", a: "You see the scope and the price before I start." },
+    {
+      q: "How long does a build take?",
+      a: "It depends on how many pages and workflows you need, so I give you a date after our call.",
+    },
+    {
+      q: "What do you need from me?",
+      a: "Access to your GHL account, your offer, and your logo and photos. If something's missing, we sort it out on the call.",
+    },
+    {
+      q: "How do you test it?",
+      a: "I run every path myself first: forms, emails, texts, bookings. Then a real lead gets to touch it.",
+    },
+    { q: "What happens after launch?", a: "You get written notes on what I built and how to change it." },
+    {
+      q: "You're in the Philippines. Does that work?",
+      a: "Yes. I usually reply within 4 hours, and the calendar shows call times in your time zone.",
+    },
+  ],
+};
+
 /* ---------- Section headings on the homepage ---------- */
 
 export const SECTIONS = {

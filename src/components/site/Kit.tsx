@@ -283,6 +283,7 @@ const NAV = [
   { label: "Demos", to: "/#demos" },
   { label: "History", to: "/#history" },
   { label: "Reviews", to: "/#reviews" },
+  { label: "About", to: "/#about" },
 ];
 
 export function SiteHeader() {
@@ -299,7 +300,7 @@ export function SiteHeader() {
             {PROFILE.name}
           </span>
         </Link>
-        <div className="flex items-center gap-1 md:gap-7">
+        <div className="flex items-center gap-1 md:gap-4 lg:gap-7">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="hidden font-mono text-[13px] no-underline hover:underline md:inline">
               {n.label}
@@ -418,6 +419,9 @@ export function TitleBlock({ cells, nav = false }: { cells: { label: string; val
             </Link>
             <Link to="/#reviews" className={linkClass}>
               Reviews
+            </Link>
+            <Link to="/#about" className={linkClass}>
+              About
             </Link>
             {[
               { label: "Upwork", href: CONTACT.upwork },

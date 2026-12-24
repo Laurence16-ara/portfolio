@@ -103,6 +103,7 @@ The file is split into labelled blocks. Find the block, edit the text between th
 | Photo, or black & white vs colour | `PROFILE.portrait`, `PROFILE.portraitBlackAndWhite` |
 | Projects | `PROJECTS` (see below) |
 | Homepage client blocks ("Who I've built for") | `WORK` (copy a block, pick a color, add a tall phone screenshot, 538 x 2600, to `public/images`) |
+| About section and its questions | `ABOUT` |
 | Homepage demo section ("See how it's built.") | `DEMOS` (one entry per demo, by project slug; add `video` once its .mp4 is in `public/videos`) |
 
 ### Adding a project
@@ -141,7 +142,6 @@ The drawn flowchart on the Apex Roofing page is hand-placed in `src/components/s
 
 - **Process step 04 ("Launch")** says: "We go live, and everything stays in your account." Change it in `PROCESS` if you hand over something specific, such as a walkthrough video or docs.
 - **Desert Flour Desserts link** points to a GHL preview URL (`api.chhomeservices.com/preview/...`). Swap it for the client's real domain once it's live.
-- **FAQ and About sections** were dropped, following the approved mockup. Their old text is still in the original export if you want any of it back.
 - **Link previews**: Facebook and LinkedIn cache old previews. After publishing, paste your URL into the Facebook Sharing Debugger and LinkedIn Post Inspector to refresh them.
 
 ---

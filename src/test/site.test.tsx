@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "@/App";
-import { DEMOS, HOME, PROJECTS } from "@/data/site";
+import { ABOUT, DEMOS, HOME, PROJECTS } from "@/data/site";
 
 beforeAll(() => {
   HTMLMediaElement.prototype.pause = vi.fn();
@@ -37,6 +37,15 @@ describe("pages", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HOME.headlineLead);
     PROJECTS.forEach((p) => {
       expect(document.querySelector(`a[href="/work/${p.slug}"]`), p.slug).not.toBeNull();
+    });
+  });
+
+  it("shows the about section with every question answered", () => {
+    visit("/");
+    expect(document.querySelector("#about")).toHaveTextContent(ABOUT.note);
+    ABOUT.questions.forEach((x) => {
+      expect(screen.getByRole("heading", { name: x.q })).toBeInTheDocument();
+      expect(document.querySelector("#about")).toHaveTextContent(x.a);
     });
   });
 
