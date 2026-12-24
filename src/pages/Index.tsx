@@ -82,7 +82,8 @@ function Hero() {
         <div className="absolute left-4 top-4 flex flex-col gap-0.5 rounded-[14px] bg-lm-paper px-3.5 py-2.5 font-mono text-[11px]">
           <b className="font-sans text-[15px]">Top Rated Plus</b>UPWORK · 100% JSS
         </div>
-        <div className="absolute bottom-8 right-4 flex flex-col gap-0.5 rounded-[14px] bg-lm-accent px-3.5 py-2.5 font-mono text-[11px] text-lm-ink">
+        {/* On phones and tablets this sits on the left, so the chat button doesn't cover it */}
+        <div className="absolute bottom-8 left-4 flex flex-col gap-0.5 rounded-[14px] bg-lm-accent px-3.5 py-2.5 font-mono text-[11px] text-lm-ink lg:left-auto lg:right-4">
           <b className="font-sans text-[22px]">5.0 ★</b>EVERY GHL REVIEW
         </div>
       </div>
@@ -430,10 +431,10 @@ function Demos() {
                 )}
               >
                 <Img
-                  src={d.image}
+                  src={d.thumb ?? d.image}
                   alt=""
                   className="block aspect-[16/10] w-full rounded-[9px] object-cover"
-                  style={{ objectPosition: d.imagePosition ?? "0% 0%" }}
+                  style={{ objectPosition: d.thumb ? undefined : d.imagePosition ?? "0% 0%" }}
                 />
                 <span className="flex flex-col gap-0.5">
                   <b className="stretch-75 text-[21px] font-extrabold leading-[1.05]">{getProject(d.slug)?.name}</b>

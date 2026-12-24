@@ -1139,8 +1139,10 @@ export interface DemoItem {
   business: string;
   /** headline under the player */
   headline: string;
-  /** shown in the list, and in the player while there's no video */
+  /** shown in the player while there's no video, and in the list if there's no thumb */
   image: string;
+  /** small 480 x 300 picture for the list, so phones don't download the big one */
+  thumb?: string;
   /** which part of the picture to keep when it's cropped, e.g. "0% 60%" */
   imagePosition?: string;
   video?: { src: string; poster: string; length: string };
@@ -1155,6 +1157,7 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "AC and heating",
       headline: "From a missed call to a booked visit",
       image: "/images/demo-kettle-creek.webp",
+      thumb: "/images/thumb-kettle-creek.webp",
       video: { src: "/videos/kettle-creek.mp4", poster: "/images/demo-kettle-creek-video.webp", length: "1:04" },
     },
     {
@@ -1162,6 +1165,7 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "Med spa",
       headline: "From a first look to a free consult",
       image: "/images/demo-odette-face.webp",
+      thumb: "/images/thumb-odette.webp",
       imagePosition: "0% 60%",
       video: { src: "/videos/odette.mp4", poster: "/images/demo-odette-video.webp", length: "1:06" },
     },
@@ -1170,6 +1174,7 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "Roofing",
       headline: "From a free roof guide to a booked inspection",
       image: "/images/demo-apex.webp",
+      thumb: "/images/thumb-apex.webp",
       video: { src: "/videos/apex-roofing-built.mp4", poster: "/images/demo-apex-built-video.webp", length: "1:02" },
     },
     {
@@ -1177,6 +1182,7 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "Cosmetic dentist",
       headline: "From one simple question to a booked visit",
       image: "/images/demo-truecare.webp",
+      thumb: "/images/thumb-truecare.webp",
       video: { src: "/videos/truecare-dental.mp4", poster: "/images/demo-truecare-video.webp", length: "1:00" },
     },
     {
@@ -1184,6 +1190,7 @@ export const DEMOS: { title: string; intro: string; items: DemoItem[] } = {
       business: "Online course",
       headline: "From a free signup to a first 5K",
       image: "/images/demo-easy-mile.webp",
+      thumb: "/images/thumb-easy-mile.webp",
       video: { src: "/videos/easy-mile.mp4", poster: "/images/demo-easy-mile-video.webp", length: "1:01" },
     },
   ],

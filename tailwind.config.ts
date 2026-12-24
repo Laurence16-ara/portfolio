@@ -15,7 +15,7 @@ export default {
     extend: {
       /* Site fonts (loaded in index.html) */
       fontFamily: {
-        sans: ["Archivo", "Helvetica Neue", "Arial", "sans-serif"],
+        sans: ["Archivo", "Archivo Fallback", "Helvetica Neue", "Arial", "sans-serif"],
         mono: ['"Geist Mono"', "ui-monospace", "Menlo", "monospace"],
       },
       colors: {

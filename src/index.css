@@ -7,11 +7,50 @@
    ------------------------------------------------------------------
    Light "field manual" look: paper background, white cells, black
    1px rules, one orange accent.
-   Fonts: Archivo (headlines + body) and IBM Plex Mono (labels).
-   Both are loaded in index.html.
+   Fonts: Archivo (headlines + body) and Geist Mono (labels).
+   Both files are in public/fonts and set up just below.
 
    To change the accent colour everywhere, edit --lm-accent below.
    ================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("/fonts/archivo.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+}
+/* Stand-ins shown for the moment before Archivo arrives. They're scaled to
+   take up the same space, so the text doesn't move when it swaps. The first
+   is for the narrow headlines, the second for normal text. */
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 100 900;
+  font-stretch: 62% 85%;
+  src: local("Arial Bold"), local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 79%;
+  ascent-override: 111%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 100 900;
+  font-stretch: 86% 125%;
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 98.5%;
+  ascent-override: 89.1%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
 
 @layer base {
   :root {
