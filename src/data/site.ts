@@ -258,10 +258,13 @@ export const ABOUT = {
       q: "Whose account is it built in?",
       a: "Yours. Your funnels, workflows and contacts stay in your GHL account, and you keep all of it.",
     },
-    { q: "How do you charge?", a: "You see the scope and the price before I start." },
+    {
+      q: "How do you charge?",
+      a: "Fixed price or hourly, whichever fits the job. Either way, you see the scope and the cost before I start.",
+    },
     {
       q: "How long does a build take?",
-      a: "It depends on how many pages and workflows you need, so I give you a date after our call.",
+      a: "It depends on the scope: how many pages, workflows and fixes you need. I give you a date once we've talked it through.",
     },
     {
       q: "What do you need from me?",
