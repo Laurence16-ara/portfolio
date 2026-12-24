@@ -428,6 +428,9 @@ export function TitleBlock({ cells, nav = false }: { cells: { label: string; val
                 {l.label}
               </a>
             ))}
+            <Link to="/privacy" className={linkClass}>
+              Privacy
+            </Link>
           </nav>
         )}
         <InkGrid className="grid-cols-2 text-[13px] md:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] md:text-sm">

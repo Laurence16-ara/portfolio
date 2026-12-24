@@ -39,6 +39,9 @@ for (const s of slugs) {
   write(`work/${s}.html`, html); // GitHub Pages serves /work/<slug> from this
   write(`work/${s}/index.html`, html); // and /work/<slug>/ from this
 }
+const privacy = await render("/privacy");
+write("privacy.html", privacy);
+write("privacy/index.html", privacy);
 write("404.html", await render("/this-page-does-not-exist"));
 // old pages: the app forwards these to the contact section
 write("discovery-call.html", shell);

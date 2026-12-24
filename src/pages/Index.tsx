@@ -529,13 +529,20 @@ function Reviews() {
             Straight from my inbox.
           </h2>
           <p className="m-0 text-base leading-[1.6] text-lm-body">Verified Upwork reviews from GoHighLevel clients. All 5.0.</p>
+          <a
+            href={CONTACT.upwork}
+            {...external}
+            className="inline-flex min-h-[44px] items-center self-start text-base font-semibold underline"
+          >
+            Check them on Upwork
+          </a>
         </div>
         <div className="flex min-w-0 flex-col gap-[18px]">
           {REVIEWS.ghl.map((r, i) => {
             const mine = i % 2 === 1;
             return (
               <figure
-                key={r.source}
+                key={r.source + r.text}
                 className={cn("m-0 flex max-w-[560px] flex-col gap-1.5", mine ? "items-end self-end" : "self-start")}
               >
                 <blockquote
@@ -605,6 +612,9 @@ function BookCall() {
           <p className="m-0 font-mono text-[13px]">
             Rather message? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </p>
+          <p className="m-0 text-sm leading-[1.5]">
+            I only use your details for our call. <Link to="/privacy" className="underline">Privacy</Link>
+          </p>
         </div>
         <div className="min-w-0 overflow-hidden rounded-[20px] bg-white">
           <iframe
@@ -641,6 +651,9 @@ function Footer() {
             {l.label}
           </a>
         ))}
+        <Link to="/privacy" className="inline-flex min-h-[44px] items-center no-underline hover:underline">
+          Privacy
+        </Link>
       </nav>
     </footer>
   );

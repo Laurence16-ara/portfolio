@@ -141,7 +141,6 @@ The drawn flowchart on the Apex Roofing page is hand-placed in `src/components/s
 
 - **Process step 04 ("Launch")** says: "We go live, and everything stays in your account." Change it in `PROCESS` if you hand over something specific, such as a walkthrough video or docs.
 - **Desert Flour Desserts link** points to a GHL preview URL (`api.chhomeservices.com/preview/...`). Swap it for the client's real domain once it's live.
-- **The second French Perspective review** ends in "…". Paste the full text from Upwork into `REVIEWS.ghl` and into the project's `quotes`.
 - **FAQ and About sections** were dropped, following the approved mockup. Their old text is still in the original export if you want any of it back.
 - **Link previews**: Facebook and LinkedIn cache old previews. After publishing, paste your URL into the Facebook Sharing Debugger and LinkedIn Post Inspector to refresh them.
 

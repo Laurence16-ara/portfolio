@@ -133,7 +133,7 @@ export const STATS: Spec[] = [
   { label: "Job Success", value: "100%" },
   { label: "Upwork status", value: "Top Rated Plus" },
   { label: "Client rating", value: "5.0" },
-  { label: "Hours logged", value: "7,000+" },
+  { label: "Upwork hours", value: "7,000+" },
 ];
 
 export const CERTIFICATION = {
@@ -193,6 +193,49 @@ export const VOICE = {
   note: "Uses your browser's microphone. Calls through this widget aren't recorded.",
 };
 
+/* ---------- Privacy page (/privacy) ---------- */
+
+export const PRIVACY = {
+  title: "Privacy",
+  updated: "December 24, 2026",
+  description: "What laurencemaligaya.com collects when you book a call, chat or use the voice demo, and how to have it deleted.",
+  intro: "Short version: I only use what you send me to reply to you and run our call. I don't sell it.",
+  sections: [
+    {
+      title: "What I collect",
+      text: [
+        "Booking a call: your name, contact details, the time you pick and anything you write in the form.",
+        "Using the chat: your messages and any contact details you share.",
+        "Talking to the voice demo: your browser asks before it turns on the microphone. Calls through the widget aren't recorded, but a written transcript or summary may be saved, along with any booking details you give.",
+        "Emailing or messaging me: whatever you send.",
+      ],
+    },
+    {
+      title: "How I use it",
+      text: [
+        "To reply to you, prepare for our call, send booking confirmations and reminders, and do the work if you hire me.",
+        "The chat and voice demo are answered by AI agents I set up. I may read those conversations to follow up with you and to fix mistakes the agents make.",
+      ],
+    },
+    {
+      title: "Who else handles it",
+      text: [
+        "The calendar, chat and voice demo run on HighLevel, so what you enter there is stored in my HighLevel account. HighLevel uses its own service providers to run them.",
+        "The site is hosted on GitHub Pages and loads its fonts from Google. Like most web services, they can see your IP address and browser type.",
+        "I don't run ads or my own analytics on this site. The HighLevel tools may store cookies or similar data in your browser so they work.",
+      ],
+    },
+    {
+      title: "How long I keep it",
+      text: ["For as long as I need it to talk or work with you, or to keep business records. Ask me to delete it sooner and I will, unless the law says I have to keep it."],
+    },
+    {
+      title: "Your choices",
+      text: ["You can ask to see, correct or delete what I have about you. I'm based in the Philippines, so your details may be handled there and in the countries where these tools run."],
+    },
+  ],
+};
+
 /* ---------- Section headings on the homepage ---------- */
 
 export const SECTIONS = {
@@ -222,6 +265,11 @@ export const PROCESS = [
 export const REVIEWS = {
   ghl: [
     {
+      text: "Laurence is a talented, knowledgeable, and resourceful professional who is an absolute pleasure to work with. I particularly appreciate his technical expertise, intelligence, and ability to find practical solutions. I highly recommend him and look forward to continuing our professional relationship.",
+      source: "The French Perspective · VSL page update",
+      rating: 5,
+    },
+    {
       text: "Working with Laurence has been refreshing. He was able to audit my previous funnel, clean up the issues, and fix the mess left behind. I really appreciate his attention to detail and professionalism.",
       source: "The French Perspective · Funnel A repair & cleanup",
       rating: 5,
@@ -232,7 +280,7 @@ export const REVIEWS = {
       rating: 5,
     },
     {
-      text: "I'm very satisfied with Laurence's work. He was thorough, detail-oriented, and professional throughout the entire process. He identified issues that had been overlooked, fixed them carefully, and provided clear documentation…",
+      text: "I'm very satisfied with Laurence's work. He was thorough, detail-oriented, and professional throughout the entire process. He identified issues that had been overlooked, fixed them carefully, and provided clear documentation of what was done. I'm planning to keep Laurence as one of my go-to people for future technical work. I highly recommend him to anyone looking for quality work, reliability, and professionalism.",
       source: "The French Perspective · GHL funnel QA audit",
       rating: 5,
     },
@@ -257,10 +305,10 @@ export const HOME = {
     "GoHighLevel funnels, pipelines and follow-up for home service businesses and the agencies behind them. Built in your account. Tested before a real lead touches it.",
   /** the strip under the hero, styled like pipeline stages. `won` = the orange last stage */
   stages: [
-    { label: "Stage 1 · Hours", value: "7,000+" },
-    { label: "Stage 2 · Job success", value: "100%" },
+    { label: "Stage 1 · Upwork hours", value: "7,000+" },
+    { label: "Stage 2 · Upwork jobs", value: "25" },
     { label: "Stage 3 · Reply time", value: "< 4 hrs" },
-    { label: "Won · GHL reviews", value: "5.0 × 3", won: true },
+    { label: "Won · GHL reviews", value: "5.0 × 4", won: true },
   ],
 };
 
@@ -285,14 +333,6 @@ export interface WorkItem {
 export const WORK: { title: string; items: WorkItem[]; next: { name: string; title: string; button: string } } = {
   title: "Who I've built for",
   items: [
-    {
-      name: "CH Construction",
-      text: "A full website for an Arizona design-build contractor, with a blog, a gallery and one consultation form behind every button.",
-      note: "Launching soon",
-      color: "#1D2070",
-      image: "/images/work-ch-construction.webp",
-      href: "https://copelandheritageconstruction.com/home",
-    },
     {
       name: "The French Perspective",
       text: "I checked the tracking, repaired the funnel, then built this sales page and tested it against the old one.",
@@ -319,6 +359,14 @@ export const WORK: { title: string; items: WorkItem[]; next: { name: string; tit
       image: "/images/work-bemunchie.webp",
       slug: "bemunchie",
     },
+    {
+      name: "CH Construction",
+      text: "A full website for an Arizona design-build contractor, with a blog, a gallery and one consultation form behind every button.",
+      note: "Launching soon",
+      color: "#1D2070",
+      image: "/images/work-ch-construction.webp",
+      href: "https://copelandheritageconstruction.com/home",
+    },
   ],
   /** the last block, which always stays at the end */
   next: { name: "Yours next?", title: "Your project goes here.", button: "Book a call" },
@@ -326,6 +374,7 @@ export const WORK: { title: string; items: WorkItem[]; next: { name: string; tit
 
 /** "Read it like a workflow." Oldest first. */
 export const HISTORY = [
+  { date: "Aug 2026", title: "Funnel repair + SEO", client: "Bemunchie" },
   { date: "Sep 2026", title: "Funnel QA audit", client: "The French Perspective" },
   { date: "Oct 2026", title: "Funnel repair & cleanup", client: "The French Perspective" },
   { date: "Oct 2026", title: "Website + order form", client: "Desert Flour Desserts" },
@@ -353,9 +402,9 @@ export const PROJECTS: Project[] = [
     category: "Repeat client · VSL funnel",
     system: "Audit, repair + new VSL page",
     inside: "Pixel QA · funnel fixes · A/B test",
-    badge: "Repeat client · 3 projects",
+    badge: "Repeat client · 4 projects",
     summary:
-      "Three projects for an author who sells books through a VSL funnel: a tracking audit, a funnel repair, and a new VSL page split-tested against the original.",
+      "Four projects for an author who sells books through a VSL funnel: a tracking audit, a funnel repair, a new VSL page split-tested against the original, and a course funnel.",
     thumbnail: "/images/tfp-vsl.webp",
     images: [
       {
@@ -376,13 +425,13 @@ export const PROJECTS: Project[] = [
     specs: [
       { label: "Client", value: "The French Perspective" },
       { label: "Sells", value: "Books, through a VSL funnel" },
-      { label: "Period", value: "Sep – Oct 2026" },
-      { label: "Rating", value: "5.0 · 2 reviews", stars: true },
+      { label: "Period", value: "Sep – Dec 2026" },
+      { label: "Rating", value: "5.0 · 3 reviews", stars: true },
       { label: "Platform", value: "GoHighLevel" },
     ],
     timeline: {
-      title: "Three projects, one client.",
-      intro: "It started with an audit. The fixes came next, then a new VSL page.",
+      title: "Four projects, one client.",
+      intro: "It started with an audit. The fixes came next, then a new VSL page and a course funnel.",
       items: [
         {
           date: "Sep 21–22",
@@ -400,18 +449,29 @@ export const PROJECTS: Project[] = [
           date: "Oct 2026",
           title: "New VSL page + A/B test",
           text: "Built the 5-book bundle page from the client's design, then split-tested it against the existing VSL.",
-          result: "Live · approved",
+          result: "★ 5.0",
+        },
+        {
+          date: "Dec 2026",
+          title: "Course funnel",
+          text: "Built a course funnel with a 2-payment checkout and a 7-email sequence.",
+          result: "Built",
         },
       ],
     },
     quotes: [
+      {
+        text: "Laurence is a talented, knowledgeable, and resourceful professional who is an absolute pleasure to work with. I particularly appreciate his technical expertise, intelligence, and ability to find practical solutions. I highly recommend him and look forward to continuing our professional relationship.",
+        source: "The French Perspective · VSL page update",
+        rating: 5,
+      },
       {
         text: "Working with Laurence has been refreshing. He was able to audit my previous funnel, clean up the issues, and fix the mess left behind. I really appreciate his attention to detail and professionalism.",
         source: "The French Perspective · Funnel A repair & cleanup",
         rating: 5,
       },
       {
-        text: "I'm very satisfied with Laurence's work. He was thorough, detail-oriented, and professional throughout the entire process. He identified issues that had been overlooked, fixed them carefully, and provided clear documentation…",
+        text: "I'm very satisfied with Laurence's work. He was thorough, detail-oriented, and professional throughout the entire process. He identified issues that had been overlooked, fixed them carefully, and provided clear documentation of what was done. I'm planning to keep Laurence as one of my go-to people for future technical work. I highly recommend him to anyone looking for quality work, reliability, and professionalism.",
         source: "The French Perspective · GHL funnel QA audit",
         rating: 5,
       },

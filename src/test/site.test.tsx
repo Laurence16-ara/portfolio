@@ -57,6 +57,13 @@ describe("pages", () => {
     expect(document.title).toContain(p.name);
   });
 
+  it("renders the privacy page and links to it from the homepage", () => {
+    visit("/");
+    expect(document.querySelector('a[href="/privacy"]')).not.toBeNull();
+    visit("/privacy");
+    expect(screen.getByRole("heading", { level: 1, name: "Privacy" })).toBeInTheDocument();
+  });
+
   it("shows the 404 page for unknown addresses", () => {
     visit("/work/not-a-project");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("404");
