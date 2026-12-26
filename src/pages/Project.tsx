@@ -36,6 +36,8 @@ const hostOf = (href: string) => {
 
 function TitleSection({ p }: { p: Project }) {
   const long = p.name.length > 16;
+  // a very long word (CONSTRUCTION) has to shrink with the phone or it breaks in two
+  const longWord = p.name.split(" ").some((w) => w.length > 11);
   return (
     <section aria-label="Overview">
       <div className="wrap flex flex-col gap-8 pb-10 pt-12 md:pb-12 md:pt-[72px] lg:flex-row lg:items-end lg:justify-between lg:gap-16">
@@ -49,7 +51,11 @@ function TitleSection({ p }: { p: Project }) {
           <h1
             className={cn(
               "stretch-68 m-0 text-balance break-words font-extrabold uppercase tracking-[-0.02em]",
-              long ? "text-[clamp(52px,8.6vw,140px)]" : "text-[clamp(60px,9.6vw,156px)]",
+              longWord
+                ? "text-[clamp(38px,13vw,52px)] md:text-[clamp(52px,8.6vw,140px)]"
+                : long
+                  ? "text-[clamp(52px,8.6vw,140px)]"
+                  : "text-[clamp(60px,9.6vw,156px)]",
               "leading-[0.84]",
             )}
           >
