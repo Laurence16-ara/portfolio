@@ -10,6 +10,7 @@ import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   ABOUT,
+  AI_AGENT,
   BOOKING,
   CHAT,
   CONTACT,
@@ -139,6 +140,9 @@ function VoiceDemo() {
           </h2>
           <p className="m-0 max-w-[520px] text-[17px] leading-[1.6] text-lm-body">{VOICE.intro}</p>
           <p className="m-0 max-w-[520px] text-[17px] font-semibold leading-[1.5]">{VOICE.offer}</p>
+          <Link to="/ai-agent" className="inline-flex min-h-[44px] items-center self-start text-[17px] font-semibold underline">
+            {AI_AGENT.homeLink}
+          </Link>
           <p className="m-0 font-mono text-[11.5px] uppercase text-lm-muted">{VOICE.note}</p>
         </div>
         <div className="flex min-h-[380px] items-center justify-center overflow-hidden border-t border-[#DAD8CF] bg-[#FBFAF6] px-2 py-4 sm:min-h-[420px] sm:p-4 lg:border-l lg:border-t-0">

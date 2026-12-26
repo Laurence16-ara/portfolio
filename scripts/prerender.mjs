@@ -39,6 +39,9 @@ for (const s of slugs) {
   write(`work/${s}.html`, html); // GitHub Pages serves /work/<slug> from this
   write(`work/${s}/index.html`, html); // and /work/<slug>/ from this
 }
+const aiAgent = await render("/ai-agent");
+write("ai-agent.html", aiAgent);
+write("ai-agent/index.html", aiAgent);
 const privacy = await render("/privacy");
 write("privacy.html", privacy);
 write("privacy/index.html", privacy);

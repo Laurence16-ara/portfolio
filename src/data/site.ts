@@ -193,6 +193,64 @@ export const VOICE = {
   note: "Uses your browser's microphone. Calls through this widget aren't recorded.",
 };
 
+/* ---------- AI agent case study (/ai-agent) ----------
+   The call is Laurence's own test call from Dec 20, 2026, shortened. */
+
+export const AI_AGENT = {
+  title: "Read a call my AI took.",
+  metaTitle: "Read a call my AI took",
+  description:
+    "A real test call with the GoHighLevel Voice AI agent on my own site: how it answers, checks my calendar and books, and what broke when I tested it.",
+  intro:
+    "I called it myself to test it. This is what it said, shortened a little. This runs on my own site. It's not a client project.",
+  tryButton: "Talk to it yourself",
+  /** Link to this page from the homepage voice section */
+  homeLink: "Read a call it took",
+  call: [
+    { from: "ai", text: "Hey, it's Laurence. What can I help you with?" },
+    { from: "me", text: "I needed help with workflow automation." },
+    {
+      from: "ai",
+      text: "Got it, you need help with a GoHighLevel workflow automation. That's something I work on. Want to hop on a free 30-minute call so I can look at your setup and show you what I'd build?",
+      note: { title: "It gets to the point", text: "It says back what you need, then offers the call. No long pitch." },
+    },
+    { from: "me", text: "Yeah. When are you free?" },
+    {
+      from: "ai",
+      text: "I have Monday, December twenty-first at seven, eight, or nine p.m. Los Angeles time. That's nine, ten, or eleven p.m. for you. Which works?",
+      note: { title: "It read my real calendar", text: "Only open times, said in both time zones." },
+    },
+    { from: "me", text: "Can we do eight thirty PM?" },
+    {
+      from: "ai",
+      text: "Eight thirty p.m. Minnesota time isn't an open slot. The closest I have is nine p.m. your time on Monday. Would that work?",
+      note: { title: "It didn't just say yes", text: "That time wasn't open, so it offered the closest one." },
+    },
+    { from: "me", text: "Yeah. Sure." },
+    {
+      from: "ai",
+      text: "You're booked for Monday, December twenty-first at nine p.m. Minnesota time. That's seven p.m. Los Angeles time.",
+      note: { title: "Booked", text: "The call went straight onto my calendar." },
+    },
+  ] as { from: "ai" | "me"; text: string; note?: { title: string; text: string } }[],
+  brokeTitle: "What broke when I tested it.",
+  broke: [
+    {
+      title: "It booked the wrong day",
+      text: "The chat was changing the time zone before booking. Now it books the exact slot the calendar gave it.",
+    },
+    {
+      title: "It asked too many questions",
+      text: "The first voice version wanted to know all about your business. Now it only asks what you need help with.",
+    },
+    {
+      title: "It couldn't cancel",
+      text: "My calendar won't cancel without a reason, and I'd told the chat not to ask. Now it asks once, and any short answer works.",
+    },
+  ],
+  cta: "Want one that answers for your business?",
+};
+
 /* ---------- Privacy page (/privacy) ---------- */
 
 export const PRIVACY = {

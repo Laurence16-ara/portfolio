@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import Index from "./pages/Index";
 import ProjectPage from "./pages/Project";
+import AiAgent from "./pages/AiAgent";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import { CHAT } from "./data/site";
@@ -76,6 +77,7 @@ const App = () => (
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/work/:slug" element={<ProjectPage />} />
+      <Route path="/ai-agent" element={<AiAgent />} />
       <Route path="/privacy" element={<Privacy />} />
       {/* old pages from the previous site now land on the contact section */}
       <Route path="/discovery-call" element={<Navigate to="/#book" replace />} />

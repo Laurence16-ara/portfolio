@@ -104,6 +104,7 @@ The file is split into labelled blocks. Find the block, edit the text between th
 | Projects | `PROJECTS` (see below) |
 | Homepage client blocks ("Who I've built for") | `WORK` (copy a block, pick a color, add a tall phone screenshot, 538 x 2600, to `public/images`) |
 | About section and its questions | `ABOUT` |
+| AI agent page (`/ai-agent`) | `AI_AGENT` |
 | Homepage demo section ("See how it's built.") | `DEMOS` (one entry per demo, by project slug; add `video` once its .mp4 is in `public/videos`) |
 
 ### Adding a project

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "@/App";
-import { ABOUT, DEMOS, HOME, PROJECTS } from "@/data/site";
+import { ABOUT, AI_AGENT, DEMOS, HOME, PROJECTS } from "@/data/site";
 
 beforeAll(() => {
   HTMLMediaElement.prototype.pause = vi.fn();
@@ -71,6 +71,14 @@ describe("pages", () => {
     expect(document.querySelector('a[href="/privacy"]')).not.toBeNull();
     visit("/privacy");
     expect(screen.getByRole("heading", { level: 1, name: "Privacy" })).toBeInTheDocument();
+  });
+
+  it("renders the AI agent page and links to it from the homepage", () => {
+    visit("/");
+    expect(document.querySelector('a[href="/ai-agent"]')).not.toBeNull();
+    visit("/ai-agent");
+    expect(screen.getByRole("heading", { level: 1, name: AI_AGENT.title })).toBeInTheDocument();
+    AI_AGENT.call.forEach((t) => expect(screen.getByRole("list", { name: "The call" })).toHaveTextContent(t.text));
   });
 
   it("shows the 404 page for unknown addresses", () => {
