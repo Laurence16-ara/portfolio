@@ -411,7 +411,7 @@ export const WORK: { title: string; items: WorkItem[]; next: { name: string; tit
       note: "Launching soon",
       color: "#1D2070",
       image: "/images/work-ch-construction.webp",
-      href: "https://copelandheritageconstruction.com/home",
+      slug: "ch-construction",
     },
   ],
   /** the last block, which always stays at the end */
@@ -645,6 +645,91 @@ export const PROJECTS: Project[] = [
       "Rebuilt the responsive layout on all three pages, fixed every broken element, redesigned sections to match the brand, cleaned up the slugs and wrote SEO titles and descriptions.",
     quotes: [{ text: "Thanks for the improvements so far.", source: "Bemunchie" }],
     ctaLine: "Funnel broken on mobile?",
+  },
+  {
+    slug: "ch-construction",
+    code: "C-04",
+    kind: "client",
+    name: "CH Construction",
+    title: "CH Construction: contractor website",
+    category: "Contractor website",
+    system: "Full website + consultation form",
+    inside: "4 main pages · blog · form · local SEO",
+    badge: "Repeat client · launching soon",
+    summary:
+      "A new GoHighLevel website for a design-build contractor in Arizona. The company outgrew its home repair brand, so the new site had to speak to owners planning much bigger projects.",
+    thumbnail: "/images/ch-home.webp",
+    images: [
+      {
+        src: "/images/ch-home.webp",
+        caption: "Homepage. License numbers, Google rating and typical budget sit right under the main buttons",
+        frame: "copelandheritageconstruction.com/home",
+        tag: "Launching soon",
+      },
+      {
+        src: "/images/ch-services.webp",
+        caption: "Services page, with remodel packages and pricing",
+        frame: "copelandheritageconstruction.com/services",
+        tag: "Launching soon",
+      },
+      {
+        src: "/images/ch-gallery.webp",
+        caption: "Project gallery. Tap a photo to see it full size",
+        frame: "CH Construction · Gallery",
+        tag: "Launching soon",
+      },
+      {
+        src: "/images/ch-blog.webp",
+        caption: "Blog, sorted by topic",
+        frame: "copelandheritageconstruction.com/blog",
+        tag: "Launching soon",
+      },
+    ],
+    primaryLink: {
+      label: "View the site",
+      href: "https://copelandheritageconstruction.com/home",
+      note: "Full launch waits on the final photos",
+    },
+    links: [
+      { label: "Homepage", href: "https://copelandheritageconstruction.com/home" },
+      { label: "Services", href: "https://copelandheritageconstruction.com/services" },
+      { label: "About", href: "https://copelandheritageconstruction.com/about" },
+      { label: "Blog", href: "https://copelandheritageconstruction.com/blog" },
+    ],
+    specs: [
+      { label: "Client", value: "CH Construction" },
+      { label: "Industry", value: "Design-build contractor, Arizona" },
+      { label: "Pages", value: "Home · Services · About · Blog · legal" },
+      { label: "Started", value: "Nov 2026" },
+      { label: "Status", value: "Built, launching soon" },
+      { label: "Platform", value: "GoHighLevel" },
+    ],
+    problem:
+      "CH started with small repairs and remodels. Now it takes on renovations and additions that typically run $80K to $300K+, and it needed a website for the new brand without losing the reviews and articles it already had.",
+    solution:
+      "I designed mockups for approval, then built the full site in GoHighLevel. I moved over 8 blog posts and 30 Google reviews, and wrote the local SEO titles, descriptions and schema.",
+    orderForm: {
+      title: "One form behind every button.",
+      intro:
+        "Every “Request a consultation” button leads to the same form. By the first call, CH already knows what the project is, the budget and when it should start.",
+      items: [
+        { title: "Contact details", text: "Name, phone, email and the project address" },
+        { title: "Project type", text: "One or more, picked from a list" },
+        { title: "Budget + timeline", text: "Both required, so the first call starts with real numbers" },
+        { title: "Photos + plans", text: "Optional uploads, including PDFs and spreadsheets" },
+        { title: "Text consent", text: "Separate boxes for project texts and marketing texts" },
+      ],
+    },
+    steps: {
+      title: "How it ran.",
+      items: [
+        { title: "Design mockups", text: "The client approved the look before I built anything." },
+        { title: "Coming soon page", text: "It holds the main address while the full site gets finished." },
+        { title: "Build in GoHighLevel", text: "Pages, blog, gallery and form, with the old posts and reviews moved over." },
+        { title: "Launch", text: "Next up, once the client's final photos are in." },
+      ],
+    },
+    ctaLine: "Need a website for your trade?",
   },
   {
     slug: "apex-roofing",

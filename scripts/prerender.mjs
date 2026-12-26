@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const [, , dist, out, base] = process.argv;
-const slugs = ["the-french-perspective", "desert-flour-desserts", "bemunchie", "apex-roofing", "truecare-dental", "vantage-product-systems", "funnelup", "apex-dashboard", "kettle-creek", "odette-skin-studio", "easy-mile"];
+const slugs = ["the-french-perspective", "desert-flour-desserts", "bemunchie", "ch-construction", "apex-roofing", "truecare-dental", "vantage-product-systems", "funnelup", "apex-dashboard", "kettle-creek", "odette-skin-studio", "easy-mile"];
 const pixel = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
 
 fs.rmSync(out, { recursive: true, force: true });
