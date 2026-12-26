@@ -274,7 +274,7 @@ export const ABOUT = {
       q: "How do you test it?",
       a: "I run every path myself first: forms, emails, texts, bookings. Then a real lead gets to touch it.",
     },
-    { q: "What happens after launch?", a: "You get written notes on what I built and how to change it." },
+    { q: "What happens after launch?", a: "You get written notes on what I built and how to change it. If something I built breaks in the first 30 days, I fix it for free." },
     {
       q: "You're in the Philippines. Does that work?",
       a: "Yes. I usually reply within 4 hours, and the calendar shows call times in your time zone.",
